@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biology Test 4 Flashcards</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#dcdad2;--acc:#2f6f4e;--accbg:#e4f1ea;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171816;--card:#22241f;--ink:#ecebe6;--mute:#a3a29a;--line:#3a3c35;--acc:#7cc7a0;--accbg:#233a2e;--on:#102017}}
+:root[data-theme="dark"]{--bg:#171816;--card:#22241f;--ink:#ecebe6;--mute:#a3a29a;--line:#3a3c35;--acc:#7cc7a0;--accbg:#233a2e;--on:#102017}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px}
+button:hover{border-color:var(--acc)}
+.chips button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:320px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card.back{background:var(--accbg);border-color:var(--acc)}
+.lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.txt{font-size:18px;line-height:1.55;flex:1;display:flex;flex-direction:column;justify-content:center}
+.card.back .txt{font-size:16px;justify-content:flex-start}
+.hint{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row button{flex:1;border-radius:10px;padding:10px 12px;min-width:90px}
+.good{background:var(--acc)!important;color:var(--on)!important;border-color:var(--acc)!important}
+.tools{display:flex;gap:8px;margin-top:12px;justify-content:center}
+.opt{display:block;width:100%;text-align:left;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:16px}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{background:rgba(47,154,90,.2);border-color:#2f9a5a}
+.opt.bad{background:rgba(200,69,58,.2);border-color:#c8453a}
+.msg{margin:10px 0;font-weight:600}.msg.g{color:#2f9a5a}.msg.r{color:#c8453a}
+.start{background:var(--acc);color:var(--on);border-color:var(--acc);border-radius:10px;padding:10px 18px}
+.qbox,.tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.qbox{font-size:18px}
+.miss{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.rt{color:#2f9a5a;font-weight:600}
+h2{font-size:19px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Biology Test 4 Flashcards</h1>
+<p class="sub">One card for every question on the study sheet. Tap the card or press Space to flip; use the arrow keys to move.</p>
+<div class="chips" id="modes"><button class="on">Flashcards</button><button>Test mode</button></div>
+<div id="study"><div class="chips" id="chips"></div>
+<div class="meta"><span id="pos"></span><span id="known"></span></div>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
+<div class="lab" id="lab"></div>
+<div class="txt" id="txt"></div>
+</div>
+<div class="hint" id="hint">Tap to reveal the answer</div>
+<div class="row">
+<button id="prev">&larr; Back</button>
+<button id="again">Review again</button>
+<button id="got" class="good">Got it &check;</button>
+<button id="next">Next &rarr;</button>
+</div>
+<div class="tools"><button id="shuf">Shuffle</button><button id="reset">Reset progress</button></div></div>
+<div id="test" hidden></div>
+</main>
+<script>
+const S=["All","Inheritance","Meiosis","Cell cycle & cancer","DNA structure","DNA replication"];
+const C=[
+[1,"Key vocabulary: Trait","A specific characteristic that varies from one individual to another, such as seed color or height."],
+[1,"Key vocabulary: Gene","A sequence of DNA that codes for a protein and so determines a trait."],
+[1,"Key vocabulary: Allele","One of the different forms of a gene (for example, the tall allele or the short allele)."],
+[1,"Key vocabulary: Heredity","The passing of traits from parents to offspring."],
+[1,"Key vocabulary: Chromosomes","Structures in the nucleus made of DNA and protein that carry the genes."],
+[1,"Key vocabulary: Homozygous","Having two identical alleles for a gene (TT or tt)."],
+[1,"Key vocabulary: Heterozygous","Having two different alleles for a gene (Tt)."],
+[1,"Key vocabulary: Dominant","An allele that is expressed whenever it is present; it masks the recessive allele."],
+[1,"Key vocabulary: Recessive","An allele that is expressed only when two copies are present (tt)."],
+[1,"Key vocabulary: Genotype","An organism’s combination of alleles, such as TT, Tt, or tt."],
+[1,"Key vocabulary: Phenotype","The physical characteristics of an organism that result from its genotype, such as tall or short."],
+[1,"Gregor Mendel’s experiments: what are the laws of inheritance that he discovered?","Mendel studied pea plants and found three principles:<br><b>Dominance</b> – some alleles are dominant, others recessive.<br><b>Segregation</b> – the two alleles for a gene separate when gametes form, so each gamete gets one. The recessive trait hidden in the F1 reappears in the F2 at about 3:1.<br><b>Independent assortment</b> – genes for different traits separate independently; a two-factor cross gives a 9:3:3:1 F2 ratio."],
+[1,"What are genotypes? How does genotype affect phenotype?","A <b>genotype</b> is an organism’s combination of alleles. It determines the <b>phenotype</b>, the trait you can see.<br>TT and Tt both give tall; tt gives short. So different genotypes can give the same phenotype, and the environment can also influence expression."],
+[1,"How do dominant and recessive alleles affect phenotype?","A <b>dominant</b> allele shows in the phenotype if even one copy is present. A <b>recessive</b> allele shows only when two copies are present (homozygous recessive).<br>A heterozygote (Tt) shows the dominant trait but still carries the recessive allele, so it can reappear in later generations."],
+[1,"How can Punnett squares be used to predict the potential genotypes of offspring?","A Punnett square shows every allele combination from the two parents’ gametes, so you can predict genotype and phenotype probabilities.<br>Tt × Tt → 1 TT : 2 Tt : 1 tt (3:1 phenotype)<br>Tt × tt → 1 Tt : 1 tt (1:1)<br>It predicts probabilities, not guaranteed results; more offspring gets closer to the prediction."],
+[1,"As the number of genes that differ between parents increases, how does that affect the variability of the offspring?","Variability increases dramatically: more differing genes means many more kinds of gametes and offspring.<br>A parent heterozygous for n genes makes 2ⁿ gamete types. RrYy makes 4 (RY, Ry, rY, ry), giving a 16-box square and 4 phenotypes.<br>Polygenic traits show a wide range of phenotypes."],
+[2,"What is meiosis?","The process that halves the chromosome number: homologous chromosomes separate in a diploid cell, producing haploid gametes.<br>DNA is replicated once, then there are two divisions (meiosis I and II), giving four genetically different haploid cells."],
+[2,"What are “homologous pairs” of chromosomes?","The two chromosomes of a pair, one from each parent, with the same size, shape, and genes in the same order (the alleles may differ).<br>Humans have 23 pairs (46 chromosomes)."],
+[2,"What happens during each phase of meiosis?","<b>Interphase I:</b> DNA is replicated.<br><b>Meiosis I</b> (separates homologous chromosomes)<br>Prophase I: chromosomes condense, homologs pair into tetrads, crossing over<br>Metaphase I: tetrads line up at the middle<br>Anaphase I: homologous chromosomes move apart<br>Telophase I/cytokinesis: two haploid cells<br><b>Meiosis II</b> (separates sister chromatids; no DNA replication)<br>Prophase II: spindle forms<br>Metaphase II: chromosomes line up singly<br>Anaphase II: sister chromatids separate<br>Telophase II/cytokinesis: four haploid cells"],
+[2,"Why are gametes necessary for sexual reproduction?","Gametes (sperm and egg) are haploid, so when they fuse at fertilization the offspring gets the full diploid number. Without them, the chromosome number would double every generation.<br>Fertilization also combines DNA from two parents, adding variation."],
+[2,"What does diploid and haploid mean?","<b>Diploid (2N):</b> two complete sets of chromosomes, one from each parent.<br><b>Haploid (N):</b> one set of chromosomes.<br>In humans, body cells are diploid (46) and gametes are haploid (23)."],
+[2,"What happens during “crossing over”? How does crossing over affect the genetic variability of gametes?","In prophase I, paired homologous chromosomes exchange sections of their chromatids.<br>This creates new combinations of alleles on each chromosome, so gametes are more genetically varied. (Independent assortment adds even more variation.)"],
+[2,"Contrast meiosis and mitosis.","<b>Mitosis:</b> body cells; one division; 2 cells; diploid and identical to the parent cell; no pairing or crossing over; for growth and repair.<br><b>Meiosis:</b> reproductive organs; two divisions; 4 cells; haploid and genetically different; homologs pair and cross over; makes gametes."],
+[3,"Why do cells need to divide?","To grow, to replace worn-out or damaged cells, and (in single-celled organisms) to reproduce.<br>Cells can’t just keep growing: volume increases faster than surface area, so material exchange slows, and the DNA can’t meet the cell’s needs."],
+[3,"What is the cell cycle? What are the major phases and what happens during each phase?","The series of events cells go through as they grow and divide.<br><b>G1:</b> cell grows, makes new proteins and organelles<br><b>S:</b> DNA is copied<br><b>G2:</b> final preparation for division<br>(G1, S, and G2 together are interphase)<br><b>M phase:</b> mitosis, then cytokinesis"],
+[3,"What are the observable characteristics of a cell during each phase of mitosis?","<b>Interphase:</b> visible nucleus and nucleolus; chromosomes not visible<br><b>Prophase:</b> condensed chromosomes visible; nucleolus gone; nuclear envelope breaking down<br><b>Metaphase:</b> chromosomes lined up across the middle<br><b>Anaphase:</b> V-shaped chromosomes moving to opposite sides; cell elongating<br><b>Telophase:</b> two groups of chromosomes at opposite ends; new nuclear envelopes; cell plate in plant cells"],
+[3,"What happens during each phase of mitosis?","<b>Prophase:</b> chromosomes condense (two sister chromatids each), spindle forms, nuclear envelope breaks down<br><b>Metaphase:</b> spindle fibers attach to centromeres and line chromosomes up at the middle<br><b>Anaphase:</b> sister chromatids separate and are pulled to opposite ends<br><b>Telophase:</b> chromosomes uncoil, spindle breaks down, two nuclear envelopes re-form<br>Then <b>cytokinesis</b> splits the cytoplasm (cell plate in plants, pinching in animals)."],
+[3,"How specifically is the cell cycle regulated?","By regulatory proteins:<br><b>Cyclins</b> – proteins that rise and fall in a pattern and regulate the timing of the cycle (they work with enzymes called CDKs)<br><b>Internal regulators</b> – respond to events inside the cell (checkpoints check that DNA is replicated and chromosomes are attached to the spindle)<br><b>External regulators</b> – growth factors speed up division; contact with neighboring cells tells a cell to stop (contact inhibition)"],
+[3,"What happens if those regulatory mechanisms fail?","Cells divide uncontrollably, which can lead to cancer. The cells ignore the signals that tell them to stop and keep multiplying, forming a mass of cells called a tumor."],
+[3,"What are proto-oncogenes and tumor suppressor genes?","<b>Proto-oncogenes:</b> normal genes that help promote cell division (the gas pedal). A mutation can turn one into an oncogene that is stuck “on.”<br><b>Tumor suppressor genes:</b> normal genes that help prevent cell division (the brakes). If a mutation stops them working, damaged cells are not stopped from dividing."],
+[3,"How are cancer cells different from non-cancerous cells?","Cancer cells have lost the normal controls on the cell cycle, so they divide uncontrollably.<br>They ignore stop signals (including contact inhibition), form tumors, and can spread to other parts of the body (metastasis). They take nutrients from healthy cells and often don’t do the specialized job of a normal cell."],
+[3,"What is the function of the p53 gene and what happens if it has a mutation?","p53 is a tumor suppressor gene. Its protein is an internal regulator: if DNA is damaged, it stops the cell cycle so the damage can be repaired, or triggers the cell to self-destruct (apoptosis).<br>If p53 is mutated, cells with damaged DNA keep dividing, mutations pile up, and cancer can result. Damaged p53 is found in about half of human cancers."],
+[4,"What are the components (nucleotides and backbone) of the DNA molecule?","DNA is a chain of <b>nucleotides</b>: a five-carbon sugar (deoxyribose), a phosphate group, and a nitrogenous base (A, G, C, or T).<br>The <b>backbone</b> of each strand is alternating sugar and phosphate; the bases point inward and are joined by hydrogen bonds, forming the double helix (twisted ladder)."],
+[4,"Who were the scientists who discovered the double helix structure of DNA?","James Watson and Francis Crick built the double helix model in 1953, using X-ray diffraction images made by Rosalind Franklin (with Maurice Wilkins). Franklin’s image showed DNA’s helical shape."],
+[4,"What is Chargaff’s rule? What nucleotides pair? Why was it significant for the discovery of the double helix?","In DNA, the amount of A equals T, and the amount of G equals C. So <b>A pairs with T</b> and <b>G pairs with C</b> (two hydrogen bonds for A–T, three for G–C).<br>It gave Watson and Crick the key clue for base pairing, explaining how the strands fit together and are complementary."],
+[4,"Why is it necessary for DNA to be double stranded instead of just a single strand like RNA?","Each strand is a template for the other, so DNA can be copied accurately and damage can be repaired using the matching strand.<br>The bases are protected inside the backbone, making DNA stable for long-term storage. RNA is a single-stranded working copy, not meant for permanent storage."],
+[4,"What are the 5′ and 3′ ends of the strand?","The two different ends of a DNA strand: the <b>5′ end</b> has a phosphate group on the 5′ carbon of the sugar; the <b>3′ end</b> has a hydroxyl group (–OH) on the 3′ carbon.<br>The strands run in opposite directions (antiparallel). DNA polymerase can only add nucleotides to the 3′ end, so DNA is built 5′ to 3′."],
+[5,"What is the role/function of DNA polymerase?","The main enzyme of replication. It joins new nucleotides to the growing strand, matching each to the template (A with T, G with C).<br>It adds only to the 3′ end and proofreads, so very few errors are made."],
+[5,"What is the role/function of helicase?","Helicase unwinds the double helix by breaking the hydrogen bonds between base pairs, separating the two strands. This opens a replication fork so each strand can be used as a template."],
+[5,"How does DNA replication work? What are the steps?","Replication happens in the S phase and is <b>semiconservative</b> (each new molecule has one old strand and one new strand).<br>1. Helicase unwinds the DNA at many points, forming replication forks<br>2. Primers attach to each template strand<br>3. DNA polymerase adds complementary nucleotides (one strand built continuously, the other in short pieces)<br>4. Polymerase proofreads and the pieces are sealed together<br>5. Result: two identical DNA molecules"],
+[5,"How are primers involved in DNA replication?","Primers are short segments of RNA that attach to the template strand to start replication. DNA polymerase can’t begin a new strand from scratch; it needs an existing 3′ end, and the primer supplies it. Primers are later replaced with DNA."]
+];
+let sec=0,deck=[],i=0,flip=false,known=new Set();
+const $=id=>document.getElementById(id);
+function build(){deck=C.map((c,k)=>k).filter(k=>sec===0||C[k][0]===sec);i=0;flip=false;render()}
+function render(){
+  const k=deck[i],c=C[k];
+  $("card").className="card"+(flip?" back":"");
+  $("lab").textContent=(flip?"Answer":"Question")+" · "+S[c[0]];
+  if(flip){$("txt").innerHTML=c[2]}else{$("txt").textContent=c[1]}
+  $("hint").textContent=flip?"Tap to see the question again":"Tap to reveal the answer";
+  $("pos").textContent="Card "+(i+1)+" of "+deck.length;
+  const n=deck.filter(x=>known.has(x)).length;
+  $("known").textContent=n+" of "+deck.length+" marked known";
+  $("got").textContent=known.has(k)?"Known ✓":"Got it ✓";
+}
+function go(d){i=(i+d+deck.length)%deck.length;flip=false;render()}
+function toggle(){flip=!flip;render()}
+$("card").onclick=toggle;
+$("next").onclick=()=>go(1);
+$("prev").onclick=()=>go(-1);
+$("got").onclick=()=>{known.add(deck[i]);go(1)};
+$("again").onclick=()=>{known.delete(deck[i]);go(1)};
+$("shuf").onclick=()=>{for(let a=deck.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[deck[a],deck[b]]=[deck[b],deck[a]]}i=0;flip=false;render()};
+$("reset").onclick=()=>{known=new Set();build()};
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if((e.key===" "||e.key==="Enter")&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
+});
+S.forEach((name,n)=>{
+  const b=document.createElement("button");
+  b.textContent=name;
+  b.onclick=()=>{sec=n;[...$("chips").children].forEach((x,m)=>x.classList.toggle("on",m===n));build()};
+  if(n===0)b.className="on";
+  $("chips").appendChild(b);
+});
+const Q=[
+["Which term describes an organism’s combination of alleles?","Genotype","Phenotype","Trait","Heredity"],
+["Which term describes an organism’s physical characteristics?","Phenotype","Genotype","Allele","Chromosome"],
+["An organism with two identical alleles for a gene is called…","Homozygous","Heterozygous","Recessive","Haploid"],
+["An organism with two different alleles for a gene is called…","Heterozygous","Homozygous","Dominant","Diploid"],
+["What is heredity?","The passing of traits from parents to offspring","The physical appearance of an organism","A change in the DNA sequence","The separation of chromosomes in meiosis"],
+["Mendel’s law of segregation says that…","The two alleles for a gene separate when gametes form","Genes for different traits are inherited independently","Dominant alleles always mask recessive alleles","Chromosome number doubles before meiosis"],
+["Which principle explains the 9:3:3:1 ratio in a two-factor cross?","Independent assortment","Segregation","Dominance","Crossing over"],
+["In a Tt × Tt cross, what fraction of offspring should show the recessive phenotype?","1/4","1/2","3/4","0"],
+["A Tt × tt cross is expected to give which genotype ratio?","1 Tt : 1 tt","1 TT : 2 Tt : 1 tt","All Tt","3 Tt : 1 tt"],
+["How many kinds of gametes can a parent with genotype RrYy make?","4","2","8","16"],
+["As the number of genes that differ between parents increases, the variability of the offspring…","Increases greatly","Stays the same","Decreases","Is reduced to one phenotype"],
+["Meiosis produces…","Four genetically different haploid cells","Two identical diploid cells","Four identical diploid cells","Two haploid cells identical to the parent cell"],
+["Homologous chromosomes are…","A pair, one from each parent, carrying the same genes","Two identical sister chromatids","Chromosomes that come from the same parent","Any two chromosomes in the nucleus"],
+["During which phase of meiosis do homologous chromosomes separate?","Anaphase I","Anaphase II","Metaphase II","Prophase II"],
+["During which phase of meiosis does crossing over occur?","Prophase I","Metaphase I","Anaphase II","Telophase II"],
+["What is the main effect of crossing over?","New combinations of alleles on chromosomes","Doubling of the chromosome number","Identical copies of DNA","Separation of sister chromatids"],
+["Why are gametes haploid?","So the chromosome number stays constant after fertilization","So offspring are identical to their parents","So cells can divide faster","So mutations cannot occur"],
+["How many chromosomes are in a human gamete?","23","46","92","22"],
+["Which is true of mitosis but NOT of meiosis?","It produces two genetically identical diploid cells","Homologous chromosomes pair up","It produces gametes","It includes two divisions"],
+["Why do cells divide instead of growing indefinitely?","Larger cells have trouble exchanging materials and their DNA cannot meet their needs","Cells run out of chromosomes","Cell membranes thicken as cells grow","Large cells cannot make proteins"],
+["In which phase of the cell cycle is DNA replicated?","S phase","G1 phase","G2 phase","M phase"],
+["In which phase of mitosis do chromosomes line up across the middle of the cell?","Metaphase","Prophase","Anaphase","Telophase"],
+["In which phase of mitosis are sister chromatids pulled to opposite ends of the cell?","Anaphase","Metaphase","Prophase","Interphase"],
+["What are cyclins?","Proteins that regulate the timing of the cell cycle","Enzymes that copy DNA","Structures that form the spindle","Hormones that stop cell division"],
+["Which best describes a proto-oncogene?","A normal gene that helps promote cell division","A gene that repairs DNA","A gene that always causes cancer","A gene that stops cell division"],
+["What do tumor suppressor genes normally do?","Help prevent uncontrolled cell division","Speed up the cell cycle","Cause cells to spread to other tissues","Copy DNA"],
+["What does the p53 protein do when DNA is damaged?","Stops the cell cycle for repair or triggers apoptosis","Speeds up DNA replication","Makes the cell divide faster","Removes the nucleus"],
+["Which is a characteristic of cancer cells?","They ignore signals that tell them to stop dividing","They stop dividing","They respond to contact inhibition","They always become specialized"],
+["Which scientists built the double helix model of DNA?","Watson and Crick","Mendel and Franklin","Chargaff and Hooke","Franklin and Wilkins"],
+["According to Chargaff’s rule, which bases pair in DNA?","A with T and G with C","A with G and T with C","A with C and G with T","A with U and G with C"],
+["What forms the backbone of a DNA strand?","Alternating sugar and phosphate groups","Nitrogenous bases","Hydrogen bonds","Amino acids"],
+["What holds the two strands of DNA together?","Hydrogen bonds between bases","Bonds between sugars","Phosphate-to-phosphate bonds","Peptide bonds"],
+["Why is double-stranded DNA well suited to storing genetic information?","Each strand is a template and can be used to repair the other","It contains more kinds of bases than RNA","It is made of amino acids","It leaves the bases exposed to the cell"],
+["The 3′ end of a DNA strand has a free…","Hydroxyl group","Phosphate group","Nitrogenous base","Amino group"],
+["What does DNA polymerase do?","Adds complementary nucleotides to build the new strand","Unwinds the double helix","Breaks the hydrogen bonds between bases","Builds the spindle"],
+["What does helicase do?","Unwinds the DNA by breaking hydrogen bonds between bases","Joins nucleotides together","Proofreads the new strand","Builds the spindle"],
+["Why are primers needed in DNA replication?","DNA polymerase cannot start a new strand without an existing 3′ end","They unwind the double helix","They check the new strand for errors","They join the two original strands"],
+["DNA replication is called semiconservative because each new molecule has…","One old strand and one new strand","Two old strands","Two new strands","A mix of RNA and DNA strands"]
+];
+const T=$("test");let tq=[],ti=0,ts=0,tw=[];
+function sh(a){for(let x=a.length-1;x>0;x--){const y=Math.floor(Math.random()*(x+1));[a[x],a[y]]=[a[y],a[x]]}return a}
+function mode(m){$("study").hidden=m;T.hidden=!m;[...$("modes").children].forEach((b,n)=>b.classList.toggle("on",n===(m?1:0)));if(m)intro()}
+function intro(){T.innerHTML='<div class="tc"><h2>Practice test</h2><p>20 random multiple-choice questions drawn from a pool of '+Q.length+'. The questions and answer choices are shuffled every time. You’ll see right away whether each answer is correct, and the right answer if you miss it.</p><button class="start" id="go">Start test</button></div>';$("go").onclick=start}
+function start(){tq=sh(Q.slice()).slice(0,20).map(r=>({q:r[0],a:r[1],o:sh(r.slice(1))}));ti=0;ts=0;tw=[];show()}
+function show(){const r=tq[ti];T.innerHTML='<div class="meta"><span>Question '+(ti+1)+' of '+tq.length+'</span><span>Score: '+ts+'</span></div><div class="qbox">'+r.q+'</div><div id="opts"></div><div id="fb"></div>';r.o.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>pick(b,o);$("opts").appendChild(b)})}
+function pick(b,o){const r=tq[ti],ok=o===r.a;[...$("opts").children].forEach(x=>{x.disabled=true;if(x.textContent===r.a)x.classList.add("ok")});if(ok)ts++;else{b.classList.add("bad");tw.push({q:r.q,y:o,a:r.a})}
+$("fb").innerHTML='<p class="msg '+(ok?"g":"r")+'">'+(ok?"Correct!":"Not quite. The right answer is: "+r.a)+'</p><button class="start" id="nx">'+(ti+1<tq.length?"Next question":"See my score")+'</button>';$("nx").onclick=()=>{ti++;ti<tq.length?show():done()}}
+function done(){const p=Math.round(ts/tq.length*100);T.innerHTML='<div class="tc"><h2>Your score: '+ts+' / '+tq.length+' ('+p+'%)</h2>'+(tw.length?'<p>Questions you missed:</p>'+tw.map(w=>'<div class="miss"><b>'+w.q+'</b><br>Your answer: '+w.y+'<br>Right answer: <span class="rt">'+w.a+'</span></div>').join(""):'<p>Perfect score, nothing missed!</p>')+'<button class="start" id="retry">Take a new test</button></div>';$("retry").onclick=start}
+$("modes").children[0].onclick=()=>mode(false);$("modes").children[1].onclick=()=>mode(true);
+build();
+</script>
+</body>
+</html>
