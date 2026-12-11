@@ -2,7 +2,7 @@
 
 A study site for the Biology Fall 2026 final exam. It replaced the old 41-question DNA flashcard page on 2026-12-10. The questions come from the user's study-guide photos (IMG_2999, IMG_3001 and IMG_3002 HEIC files in ~/Downloads).
 
-- **11 units**, held in `U` as `{n,name,ref,img}`, where `U[0]` is "All units". The units are: Science of Biology, Biomolecules, Cell, Photosynthesis, Respiration, Digestion and Blood Sugar, Cell Cycle, Inheritance, DNA Structure, DNA Replication, and RNA and Protein Synthesis.
+- **11 topics**, held in `U` as `{n,name,ch,sh,ref,img}`. The page shows **no "Unit N" labels**: each topic is shown by its bold chapter title (`ch`, e.g. "Chapter 8", or `sh` "Ch. 8" in pills) plus its bold name (user request, 2026-12-10), where `U[0]` is "All units". The units are: Science of Biology, Biomolecules, Cell, Photosynthesis, Respiration, Digestion and Blood Sugar, Cell Cycle, Inheritance, DNA Structure, DNA Replication, and RNA and Protein Synthesis.
 - **54 study-guide cards** in `C` as `[unit, id, exact question, answerHTML, imgKey]`. The ids follow the guide's numbering (1a, 3c-4, and so on).
 - **118 multiple-choice questions** in `Q` as `[unit, cardId, question, correct, d1, d2, d3]`. The correct answer is always index 3, and the choices are shuffled when shown. Decoy lengths are balanced, so the correct answer is the strictly longest choice only about 15% of the time.
 
@@ -19,3 +19,6 @@ A study site for the Biology Fall 2026 final exam. It replaced the old 41-questi
 - Everything is in one `index.html`, with no build step. The hero is a canvas DNA helix.
 - Check for syntax errors with `osascript -l JavaScript` (Node isn't installed).
 - **Live:** https://shorebreakos.github.io/biology-flashcards/ (GitHub Pages from `main`). To update: edit, commit, `git push`.
+
+## Removed
+- An "Ask Gemini" chat was added and then removed on 2026-12-10 at the user's request. Don't re-add it.

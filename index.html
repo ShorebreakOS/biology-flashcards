@@ -65,8 +65,8 @@ h1 em{font-style:italic;color:#8ee6b4}
 .slide{position:relative;flex:none;width:200px;height:122px;padding:0;border:6px solid #e9efe9;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 6px 18px -8px rgba(0,0,0,.8)}
 .slide img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .slide:hover img{transform:scale(1.07)}
-.slide span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font:600 12.5px/1.2 var(--serif);color:#fff;text-align:left;background:linear-gradient(180deg,transparent,rgba(0,20,10,.85))}
-.slide small{display:block;font:500 10px var(--mono);letter-spacing:.08em;color:#9df0c1}
+.slide span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font:700 12.5px/1.2 var(--serif);color:#fff;text-align:left;background:linear-gradient(180deg,transparent,rgba(0,20,10,.85))}
+.slide small{display:block;font:700 12px var(--serif);color:#9df0c1}
 
 /* Toolbar */
 .toolbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px 18px;padding:10px 20px;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
@@ -83,8 +83,8 @@ h1 em{font-style:italic;color:#8ee6b4}
 .unit:hover{transform:translateY(-2px)}
 .unit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
 .unit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,11,.15),rgba(4,20,11,.88))}
-.unit span{position:absolute;left:10px;right:8px;bottom:8px;z-index:1;color:#fff;font:600 13.5px/1.2 var(--serif);text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.unit span small{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;color:#9df0c1;margin-bottom:3px;text-transform:uppercase}
+.unit span{position:absolute;left:10px;right:8px;bottom:8px;z-index:1;color:#fff;font:700 14px/1.2 var(--serif);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.unit span small{display:block;font:700 12px/1.2 var(--serif);color:#9df0c1;margin-bottom:3px}
 .unit span i{display:block;font:11px var(--mono);font-style:normal;opacity:.75;margin-top:3px}
 .unit.on{border-color:var(--acc)}
 .unit.on::before{content:"✓";position:absolute;top:6px;right:8px;z-index:2;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 12px/20px var(--serif);text-align:center}
@@ -177,6 +177,7 @@ kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-rad
 .ksec-h img{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
 .ksec-h h3{font:700 22px/1.2 var(--display);margin:0}
 .ksec-h p{margin:2px 0 0;font:12.5px var(--mono);color:var(--mute)}
+.jumps a b,.lens button b{font-weight:700}
 .kitem{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:0 0 8px;box-shadow:0 1px 2px rgba(0,0,0,.04);scroll-margin-top:190px}
 .kitem summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:13px 16px;font:600 16.5px/1.4 var(--serif)}
 .kitem summary::-webkit-details-marker{display:none}
@@ -305,8 +306,8 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
   <div class="hero-in">
     <p class="eyebrow rise">Biology · Fall 2026 Final Exam</p>
     <h1 class="rise d1">Final Exam <em>Study Guide</em></h1>
-    <p class="sub rise d2">Every question from the study guide, from the science of biology to protein synthesis. Flip through flashcards by unit, look up any answer in the answer key, then take a practice test.</p>
-    <div class="hero-stats rise d3"><span><b id="sUnits">11</b>units</span><span><b id="sCards">54</b>study-guide questions</span><span><b id="sQs">118</b>test questions</span></div>
+    <p class="sub rise d2">Every question from the study guide, from the science of biology to protein synthesis. Flip through flashcards by chapter, look up any answer in the answer key, then take a practice test.</p>
+    <div class="hero-stats rise d3"><span><b id="sUnits">11</b>topics</span><span><b id="sCards">54</b>study-guide questions</span><span><b id="sQs">118</b>test questions</span></div>
     <div class="hero-actions rise d4"><a class="cta main" href="#main" data-mode="0">Study flashcards →</a><a class="cta" href="#main" data-mode="1">Answer key</a><a class="cta" href="#main" data-mode="2">Practice test</a></div>
   </div>
   <a class="scroll-cue" href="#main" aria-label="Scroll to the flashcards"></a>
@@ -363,7 +364,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 <section id="key" hidden>
   <div class="keytools">
     <div class="search"><input id="q" type="search" placeholder="Search questions and answers (try “ATP” or “Golgi”)" aria-label="Search the answer key"><button class="btn" id="toggleAll">Collapse all</button></div>
-    <nav class="jumps" id="jumps" aria-label="Jump to a unit"></nav>
+    <nav class="jumps" id="jumps" aria-label="Jump to a chapter"></nav>
   </div>
   <div id="keylist"></div>
 </section>
@@ -375,18 +376,18 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 
 <script>
 const U=[
- {n:0,name:"All units",short:"All units",img:"u9"},
- {n:1,name:"The Science of Biology",ref:"ch. 1, ch. 4",img:"u1a"},
- {n:2,name:"Biomolecules and Biochemistry",ref:"ch. 2",img:"u2a"},
- {n:3,name:"Basics of the Cell",ref:"ch. 8",img:"u3a"},
- {n:4,name:"Photosynthesis",ref:"ch. 9",img:"u4a"},
- {n:5,name:"Respiration and Fermentation",ref:"ch. 10",img:"u5"},
- {n:6,name:"Digestion, Nutrition, and Blood Sugar",ref:"Biomolecules on the Menu interactive",img:"u6"},
- {n:7,name:"The Cell Cycle",ref:"ch. 11, Cell Cycle and Cancer interactive",img:"u7a"},
- {n:8,name:"Patterns of Inheritance",ref:"ch. 12, Teosinte Hypothesis worksheet",img:"u8"},
- {n:9,name:"Structure of the DNA Molecule",ref:"13.1 and 13.2",img:"u9"},
- {n:10,name:"DNA Replication",ref:"13.3",img:"u10"},
- {n:11,name:"RNA and Protein Synthesis",ref:"ch. 14, Central Dogma flash cards",img:"u11a"}
+ {n:0,name:"All chapters",short:"All chapters",ch:"All chapters",sh:"All",img:"u9"},
+ {n:1,name:"The Science of Biology",ch:"Chapters 1 & 4",sh:"Ch. 1 & 4",ref:"ch. 1, ch. 4",img:"u1a"},
+ {n:2,name:"Biomolecules and Biochemistry",ch:"Chapter 2",sh:"Ch. 2",ref:"ch. 2",img:"u2a"},
+ {n:3,name:"Basics of the Cell",ch:"Chapter 8",sh:"Ch. 8",ref:"ch. 8",img:"u3a"},
+ {n:4,name:"Photosynthesis",ch:"Chapter 9",sh:"Ch. 9",ref:"ch. 9",img:"u4a"},
+ {n:5,name:"Respiration and Fermentation",ch:"Chapter 10",sh:"Ch. 10",ref:"ch. 10",img:"u5"},
+ {n:6,name:"Digestion, Nutrition, and Blood Sugar",ch:"Biomolecules on the Menu",sh:"Menu",ref:"Biomolecules on the Menu interactive",img:"u6"},
+ {n:7,name:"The Cell Cycle",ch:"Chapter 11",sh:"Ch. 11",ref:"ch. 11, Cell Cycle and Cancer interactive",img:"u7a"},
+ {n:8,name:"Patterns of Inheritance",ch:"Chapter 12",sh:"Ch. 12",ref:"ch. 12, Teosinte Hypothesis worksheet",img:"u8"},
+ {n:9,name:"Structure of the DNA Molecule",ch:"Chapter 13.1–13.2",sh:"Ch. 13.1–2",ref:"13.1 and 13.2",img:"u9"},
+ {n:10,name:"DNA Replication",ch:"Chapter 13.3",sh:"Ch. 13.3",ref:"13.3",img:"u10"},
+ {n:11,name:"RNA and Protein Synthesis",ch:"Chapter 14",sh:"Ch. 14",ref:"ch. 14, Central Dogma flash cards",img:"u11a"}
 ];
 const IMG={
  u1a:{cap:"A food web: energy and matter pass from producers to consumers.",fit:"contain"},
@@ -670,7 +671,8 @@ const img=k=>"images/"+k+".jpg";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const byId={};C.forEach((c,k)=>byId[c[1]]=k);
 const label=c=>{const m=c[1].match(/^(\d+)([a-z])(?:-(\d))?$/);return m[1]+m[2]+(m[3]?"·"+m[3]:"")};
-const uLabel=n=>"Unit "+n;
+const uLabel=n=>U[n].ch;
+const extra=u=>u.n===6?"":(u.ref||"").split(", ").filter(x=>!/^(ch\. )?\d/.test(x)).join(", ");
 $("sUnits").textContent=U.length-1;$("sCards").textContent=C.length;$("sQs").textContent=Q.length;
 
 const KEY="bio-final-known";
@@ -693,7 +695,7 @@ function build(keep){
   deck=unitCards(sec).filter(k=>!onlyNew||!known.has(C[k][1]));
   if(!deck.length)deck=unitCards(sec);
   i=keep!=null&&deck.indexOf(keep)>-1?deck.indexOf(keep):0;flip=false;
-  const u=U[sec];$("uname").textContent=sec?uLabel(sec)+": "+u.name:"All units";$("uref").textContent=sec?u.ref:C.length+" questions from 11 units";
+  const u=U[sec];$("uname").textContent=sec?(u.n===6?u.name:uLabel(sec)+": "+u.name):"All chapters";$("uref").textContent=sec?(u.n===6?u.ref:extra(u)):C.length+" questions from the whole study guide";
   render(true);
 }
 function render(instant){
@@ -703,7 +705,7 @@ function render(instant){
   if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove("instant")));
   $("num").textContent=label(c);$("num2").textContent=label(c);
   $("fno").textContent=(i+1)+" / "+deck.length;
-  $("sec").textContent=uLabel(c[0])+" · "+U[c[0]].name;
+  $("sec").textContent=(c[0]===6?"":uLabel(c[0])+" · ")+U[c[0]].name;
   const m=IMG[c[4]],fi=$("fimg");if(fi.getAttribute("src")!==img(c[4]))fi.src=img(c[4]);fi.alt=m.cap;
   $("fphoto").classList.toggle("cover",m.fit==="cover");
   $("fq").textContent=c[2];$("fq").classList.toggle("long",c[2].length>110);
@@ -765,8 +767,8 @@ $("inkey").onclick=()=>openKey(C[deck[i]][1]);
 U.forEach((u,n)=>{
   const b=document.createElement("button");b.className="unit"+(n===0?" on":"");
   const count=unitCards(n).length;
-  b.innerHTML='<img src="'+img(u.img)+'" alt="" loading="lazy"><span><small>'+(n?uLabel(n):"Everything")+'</small>'+esc(n?u.name:"All units")+'<i>'+count+' cards'+(n&&u.ref.split(",")[0].length<=16?" · "+esc(u.ref.split(",")[0]):"")+'</i></span><span class="prog"></span>';
-  b.title=n?uLabel(n)+": "+u.name+" ("+u.ref+")":"All units";
+  b.innerHTML='<img src="'+img(u.img)+'" alt="" loading="lazy"><span><small>'+(n?esc(uLabel(n)):"Everything")+'</small>'+esc(n?u.name:"All chapters")+'<i>'+count+' cards</i></span><span class="prog"></span>';
+  b.title=n?uLabel(n)+": "+u.name+" ("+u.ref+")":"All chapters";
   b.onclick=()=>pickUnit(n);
   $("units").appendChild(b);
 });
@@ -802,8 +804,8 @@ function pickUnit(n,keep){sec=n;[...$("units").children].forEach((x,m)=>x.classL
 /* ---------- Answer key ---------- */
 let allOpen=true;
 function buildKey(){
-  $("jumps").innerHTML=U.slice(1).map(u=>'<a href="#u'+u.n+'" data-n="'+u.n+'" title="'+esc(u.name)+'">'+u.n+'. '+esc(u.name.replace(/^The /,"").split(",")[0])+'</a>').join("");
-  $("keylist").innerHTML=U.slice(1).map(u=>'<section class="ksec" id="u'+u.n+'"><div class="ksec-h"><img src="'+img(u.img)+'" alt="" loading="lazy"><div><h3>'+uLabel(u.n)+': '+esc(u.name)+'</h3><p>'+esc(u.ref)+'</p></div></div>'+
+  $("jumps").innerHTML=U.slice(1).map(u=>'<a href="#u'+u.n+'" data-n="'+u.n+'" title="'+esc(u.name)+'">'+'<b>'+esc(u.sh)+'</b> · <b>'+esc(u.name.replace(/^The /,"").split(",")[0])+'</b></a>').join("");
+  $("keylist").innerHTML=U.slice(1).map(u=>'<section class="ksec" id="u'+u.n+'"><div class="ksec-h"><img src="'+img(u.img)+'" alt="" loading="lazy"><div><h3>'+(u.n===6?"":esc(uLabel(u.n))+': ')+esc(u.name)+'</h3>'+(u.n===6||extra(u)?'<p>'+esc(u.n===6?u.ref:extra(u))+'</p>':'')+'</div></div>'+
     C.filter(c=>c[0]===u.n).map(c=>'<details class="kitem" id="k-'+c[1]+'" open><summary><span class="kid">'+label(c)+'</span><span class="kq">'+esc(c[2])+'</span></summary><div class="kbody"><div class="ans">'+c[3]+'</div><button class="study" data-id="'+c[1]+'">Study this flashcard →</button></div></details>').join("")+'</section>').join("")+'<p class="empty" id="noresults" hidden>No questions match your search.</p>';
   $("keylist").querySelectorAll(".study").forEach(b=>b.onclick=()=>studyCard(b.dataset.id));
   $("jumps").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=$("u"+a.dataset.n);if(t&&!t.hidden)t.scrollIntoView({behavior:reduce?"auto":"smooth"})});
@@ -857,10 +859,10 @@ function intro(){
   T.innerHTML='<div class="panel media"><div class="intro-img"><img src="'+img("u7a")+'" alt="Onion root tip cells in mitosis"><div class="intro-badge">Practice test</div></div><div class="pin"><h2>Ready for the final?</h2>'+
     '<p>Multiple-choice questions drawn at random from a pool of '+Q.length+', covering every item on the study guide. Each question has exactly one right answer, the choices are shuffled every time, and after each answer you see the study-guide answer it comes from.</p>'+
     '<div class="qkicker">Number of questions</div><div class="lens" id="lens">'+[10,20,30,50].map(n=>'<button data-n="'+n+'" class="'+(n===N?"on":"")+'">'+n+'</button>').join("")+'</div>'+
-    '<div class="qkicker">Units to include <button class="link" id="allu" style="font-size:12px;margin-left:6px">all</button><button class="link" id="nou" style="font-size:12px">none</button></div><div class="lens units-pick" id="upick">'+U.slice(1).map(u=>'<button data-u="'+u.n+'" class="'+(pickU.has(u.n)?"on":"")+'" title="'+esc(u.name)+'">'+u.n+'. '+esc(u.name.replace(/^The /,"").split(",")[0])+'</button>').join("")+'</div>'+
+    '<div class="qkicker">Chapters to include <button class="link" id="allu" style="font-size:12px;margin-left:6px">all</button><button class="link" id="nou" style="font-size:12px">none</button></div><div class="lens units-pick" id="upick">'+U.slice(1).map(u=>'<button data-u="'+u.n+'" class="'+(pickU.has(u.n)?"on":"")+'" title="'+esc(u.name)+'">'+'<b>'+esc(u.sh)+' · '+esc(u.name.replace(/^The /,"").split(",")[0])+'</b>'+'</button>').join("")+'</div>'+
     (b?'<div class="bestline">🏆 Your best: <b>'+b.p+'%</b> ('+b.s+' / '+b.n+')'+(b.t?' in '+fmt(b.t):"")+'</div>':"")+
     '<button class="btn primary big" id="go"></button></div></div>';
-  const upd=()=>{const ps=poolSize(),n=Math.min(N,ps);$("go").disabled=!ps;$("go").textContent=ps?"Start "+n+"-question test →":"Pick at least one unit"};
+  const upd=()=>{const ps=poolSize(),n=Math.min(N,ps);$("go").disabled=!ps;$("go").textContent=ps?"Start "+n+"-question test →":"Pick at least one chapter"};
   [...$("lens").children].forEach(x=>x.onclick=()=>{N=+x.dataset.n;[...$("lens").children].forEach(y=>y.classList.toggle("on",y===x));upd()});
   [...$("upick").children].forEach(x=>x.onclick=()=>{const n=+x.dataset.u;pickU.has(n)?pickU.delete(n):pickU.add(n);x.classList.toggle("on",pickU.has(n));upd()});
   $("allu").onclick=()=>{U.slice(1).forEach(u=>pickU.add(u.n));[...$("upick").children].forEach(x=>x.classList.add("on"));upd()};
@@ -889,7 +891,7 @@ function show(){
   answered=false;const r=tq[ti],q=Q[r.qi],u=U[q[0]];
   T.innerHTML='<div class="meta"><span>Question '+(ti+1)+' of '+tq.length+'</span><span class="tm"><span class="streak" id="streak">'+(streak>=2?"🔥 "+streak+" in a row":"")+'</span><span id="tclock">⏱ '+fmt(Date.now()-t0)+'</span><span id="tscore">Score '+ts+'</span></span></div>'+
     '<div class="dots">'+tq.map((_,n)=>'<i class="'+(n<res.length?(res[n]?"ok":"bad"):n===ti?"cur":"")+'"></i>').join("")+'</div>'+
-    '<div class="panel media qpanel"><div class="qunit"><img src="'+img(u.img)+'" alt="">'+uLabel(u.n)+' · '+esc(u.name)+'</div><div class="pin"><p class="qtext">'+esc(q[2])+'</p><div id="opts"></div><div id="fb" aria-live="polite"></div></div></div>';
+    '<div class="panel media qpanel"><div class="qunit"><img src="'+img(u.img)+'" alt=""><b>'+esc(uLabel(u.n))+' · '+esc(u.name)+'</b></div><div class="pin"><p class="qtext">'+esc(q[2])+'</p><div id="opts"></div><div id="fb" aria-live="polite"></div></div></div>';
   r.opts.forEach((o,n)=>{
     const b=document.createElement("button");b.className="opt";b.dataset.o=o;
     b.innerHTML='<span class="l">'+"ABCD"[n]+'</span><span>'+esc(q[3+o])+'</span>';
@@ -921,7 +923,7 @@ function done(){
   const units=U.slice(1).map(u=>{let a=0,t=0;tq.forEach((r,x)=>{if(Q[r.qi][0]===u.n){t++;if(res[x])a++}});return{u,a,t}}).filter(x=>x.t);
   T.innerHTML='<div class="panel results"><div class="score-ring"><div class="ring" id="ring" style="--p:0"><b id="ringn">0%</b></div><div><div class="grade">'+grade+(isBest?'<span class="newbest">New best!</span>':"")+'</div><h2>'+ts+' / '+n+' correct</h2><p style="margin:0">'+verdict+'</p></div></div>'+
     '<div class="stats"><div><b>'+fmt(time)+'</b><span>time</span></div><div><b>'+topStreak+'</b><span>best streak</span></div><div><b>'+fmt(time/n)+'</b><span>per question</span></div></div>'+
-    '<div class="qkicker">By unit</div><div class="brk">'+units.map(x=>'<div class="r"><span>'+x.u.n+'. '+esc(x.u.name)+'</span><div class="t"><span data-w="'+(x.a/x.t*100)+'"></span></div><b>'+x.a+'/'+x.t+'</b></div>').join("")+'</div>'+
+    '<div class="qkicker">By chapter</div><div class="brk">'+units.map(x=>'<div class="r"><span><b>'+esc(x.u.sh)+':</b> <b>'+esc(x.u.name)+'</b></span><div class="t"><span data-w="'+(x.a/x.t*100)+'"></span></div><b>'+x.a+'/'+x.t+'</b></div>').join("")+'</div>'+
     (tw.length?'<div class="qkicker">Questions you missed</div>'+tw.map(w=>{const q=Q[w.qi];return '<div class="miss"><div class="t">'+esc(q[2])+'</div><div class="c">✓ '+esc(q[3])+'</div><div class="y">✗ You picked: '+esc(q[3+w.y])+'</div><button class="study" data-id="'+q[1]+'">Review '+label(C[byId[q[1]]])+' in the answer key →</button></div>'}).join(""):"")+
     '<div class="actions">'+(tw.length?'<button class="btn primary" id="redo">Retry the '+tw.length+' I missed</button>':"")+'<button class="btn'+(tw.length?"":" primary")+'" id="retry">Take a new test</button><button class="btn" id="tocards">Back to flashcards</button></div></div>';
   T.querySelectorAll(".study").forEach(b=>b.onclick=()=>openKey(b.dataset.id));
