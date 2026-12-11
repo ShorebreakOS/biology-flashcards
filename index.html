@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Biology Test 4 Flashcards</title>
+<title>Biology Final Exam Study Guide</title>
+<meta name="description" content="Flashcards, an answer key, and a 20-question practice test for every question on the Biology Fall 2026 final exam study guide.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,141 +12,339 @@
 <style>
 :root{
   --bg:#edf3ec;--paper:#fbfdf9;--back:#dcecdf;--back2:#b7d5bf;--ink:#1c2620;--mute:#5d6d62;--line:#cddccf;
-  --acc:#2f6f4e;--acc-ink:#f5fbf7;--ok:#1f7a45;--okbg:#dcefe2;--bad:#b3402f;--badbg:#f7e2dd;
-  --shadow:0 1px 2px rgba(20,50,30,.06),0 8px 24px -8px rgba(20,50,30,.2);
+  --acc:#2f6f4e;--acc-ink:#f5fbf7;--ok:#1f7a45;--okbg:#dcefe2;--bad:#b3402f;--badbg:#f7e2dd;--hl:#fff1a8;
+  --shadow:0 1px 2px rgba(20,50,30,.06),0 8px 24px -8px rgba(20,50,30,.18);
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--display:"Spectral",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#121814;--paper:#1b231d;--back:#1f3528;--back2:#2c4a38;--ink:#e7efe9;--mute:#98aa9d;--line:#2d3a31;
-  --acc:#7cc7a0;--acc-ink:#0f1d15;--ok:#6cc48f;--okbg:#1d3326;--bad:#ef8473;--badbg:#3a221d;
+  --acc:#7cc7a0;--acc-ink:#0f1d15;--ok:#6cc48f;--okbg:#1d3326;--bad:#ef8473;--badbg:#3a221d;--hl:#5a5320;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -10px rgba(0,0,0,.6);
 }}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif);
-  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
-main{max-width:760px;margin:0 auto;padding:36px 20px 56px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--serif);
+  background:radial-gradient(1200px 600px at 100% 0,color-mix(in srgb,var(--acc) 8%,transparent),transparent 70%),radial-gradient(900px 500px at 0 60%,color-mix(in srgb,var(--acc) 6%,transparent),transparent 70%),var(--bg);background-attachment:fixed;
+  padding:0 env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:860px;margin:0 auto;padding:26px 20px 56px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+button:focus-visible,.card:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img{display:block}
+[hidden]{display:none!important}
 
-.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 12px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";flex:none;width:28px;height:2px;background:var(--acc)}
-h1{font:700 clamp(30px,6vw,44px)/1.08 var(--display);margin:0 0 10px;letter-spacing:-.01em}
-h1 em{font-style:italic;color:var(--acc)}
-.sub{color:var(--mute);margin:0 0 26px;max-width:58ch}
+/* Hero */
+.hero{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-end;color:#eaf6ee;overflow:hidden;isolation:isolate;
+  background:radial-gradient(900px 600px at 78% 35%,#1d5a3c 0%,transparent 60%),radial-gradient(700px 500px at 10% 90%,#0f3b2a 0%,transparent 70%),linear-gradient(160deg,#07140d 0%,#0b2116 55%,#06110b 100%)}
+#helix{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(4,12,8,.75) 100%)}
+.hero-in{position:relative;width:100%;max-width:1040px;margin:0 auto;padding:calc(80px + env(safe-area-inset-top,0)) 24px 64px}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8ee6b4;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";flex:none;width:28px;height:2px;background:#8ee6b4}
+h1{font:700 clamp(40px,8vw,84px)/1 var(--display);margin:0 0 16px;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+h1 em{font-style:italic;color:#8ee6b4}
+.sub{margin:0;max-width:54ch;font-size:18px;color:#cfe6d7;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font:13px var(--mono);color:#b7d5c2}
+.hero-stats b{font:700 24px var(--display);color:#fff;display:block}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.35s}.rise.d3{animation-delay:.55s}.rise.d4{animation-delay:.75s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cta{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 24px;font:600 16px var(--serif);text-decoration:none;border:1px solid rgba(142,230,180,.5);color:#eaf6ee;background:rgba(5,20,12,.35);backdrop-filter:blur(6px);transition:transform .15s,background .15s}
+.cta:hover{transform:translateY(-2px);background:rgba(142,230,180,.15)}
+.cta.main{background:linear-gradient(180deg,#9df0c1,#4fc184);color:#05200f;border-color:#9df0c1;box-shadow:0 8px 30px -6px rgba(80,200,130,.55)}
+.cta.main:hover{background:linear-gradient(180deg,#b1f5cf,#5fcf92)}
+.scroll-cue{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(220,245,230,.5);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#8ee6b4;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
-.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:22px;box-shadow:var(--shadow)}
-.seg button{border:0;background:transparent;padding:8px 18px;border-radius:9px;font:600 15px var(--serif);color:var(--mute)}
+/* Slide strip of every unit */
+.slides{position:relative;background:#07140d;padding:18px 0;overflow:hidden;border-top:1px solid #000;border-bottom:1px solid #000}
+.track{display:flex;gap:12px;width:max-content;animation:roll 70s linear infinite}
+.slides:hover .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.slide{position:relative;flex:none;width:200px;height:122px;padding:0;border:6px solid #e9efe9;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 6px 18px -8px rgba(0,0,0,.8)}
+.slide img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.slide:hover img{transform:scale(1.07)}
+.slide span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font:600 12.5px/1.2 var(--serif);color:#fff;text-align:left;background:linear-gradient(180deg,transparent,rgba(0,20,10,.85))}
+.slide small{display:block;font:500 10px var(--mono);letter-spacing:.08em;color:#9df0c1}
+
+/* Toolbar */
+.toolbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px 18px;padding:10px 20px;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.toolbar.stuck{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom-color:var(--line);box-shadow:0 6px 20px -14px rgba(0,0,0,.4)}
+.brand{font:700 18px var(--display);display:none;align-items:center;gap:8px;white-space:nowrap}
+.toolbar.stuck .brand{display:flex}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;box-shadow:var(--shadow)}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:9px;font:600 15px var(--serif);color:var(--mute);white-space:nowrap}
 .seg button.on{background:var(--ink);color:var(--bg)}
 
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
-.chips button:hover{border-color:var(--acc);color:var(--ink)}
-.chips button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.chips .ct{font:12px var(--mono);opacity:.75;margin-left:6px}
+/* Unit tiles */
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.unit{position:relative;border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;height:104px;background:#0b2116;text-align:left;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.unit:hover{transform:translateY(-2px)}
+.unit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.unit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,11,.15),rgba(4,20,11,.88))}
+.unit span{position:absolute;left:10px;right:8px;bottom:8px;z-index:1;color:#fff;font:600 13.5px/1.2 var(--serif);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.unit span small{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;color:#9df0c1;margin-bottom:3px;text-transform:uppercase}
+.unit span i{display:block;font:11px var(--mono);font-style:normal;opacity:.75;margin-top:3px}
+.unit.on{border-color:var(--acc)}
+.unit.on::before{content:"✓";position:absolute;top:6px;right:8px;z-index:2;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 12px/20px var(--serif);text-align:center}
+.unit .prog{position:absolute;left:0;bottom:0;height:3px;z-index:2;background:#6ee7a8;transition:width .4s}
+.unit-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.unit-head h2{font:700 24px/1.2 var(--display);margin:0}
+.unit-head p{margin:0;font:12.5px var(--mono);color:var(--mute);text-align:right}
 
-.meta{display:flex;justify-content:space-between;align-items:baseline;font:13px var(--mono);color:var(--mute);margin-bottom:8px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font:13px var(--mono);color:var(--mute);margin-bottom:8px;gap:10px}
 .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
 .bar span{display:block;height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .35s ease}
 
-.scene{perspective:1800px}
-.card{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:16px}
-.inner{display:grid;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+/* Flip card */
+.scene{perspective:1800px;position:relative;isolation:isolate;margin-bottom:16px;touch-action:pan-y}
+.scene::before,.scene::after{content:"";position:absolute;inset:0;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);z-index:-1;transition:opacity .3s}
+.scene::before{transform:translateY(9px) scale(.965);opacity:.85}
+.scene::after{transform:translateY(18px) scale(.93);opacity:.55;z-index:-2}
+.scene.single::before,.scene.single::after{opacity:0}
+.card{position:relative;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:18px;transition:transform .25s cubic-bezier(.2,.7,.2,1);perspective:1800px}
+.card.drag{transition:none;cursor:grabbing}
+.card.fly-r,.card.fly-l{transition:transform .32s ease-in,opacity .32s ease-in;opacity:0;pointer-events:none}
+.card.fly-r{transform:translateX(115%) rotate(12deg)!important}
+.card.fly-l{transform:translateX(-115%) rotate(-12deg)!important}
+.card.enter{animation:enter .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.95)}}
+.inner{display:grid;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .card.flipped .inner{transform:rotateY(180deg)}
 .card.instant .inner{transition:none}
-.face{grid-area:1/1;min-height:340px;border-radius:16px;padding:28px 30px 22px;display:flex;flex-direction:column;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.face{grid-area:1/1;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
 .front{background:var(--paper)}
 .back{background:var(--back);border-color:var(--back2);transform:rotateY(180deg)}
+.photo{position:relative;aspect-ratio:5/2;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:contain;padding:8px}
+.photo.cover img{object-fit:cover;padding:0;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,-1%)}}
+.photo .no{position:absolute;left:14px;bottom:10px;z-index:1;font:500 12px var(--mono);letter-spacing:.08em;color:#fff;background:rgba(10,40,25,.7);backdrop-filter:blur(4px);padding:4px 10px;border-radius:999px}
+.fbody{flex:1;display:flex;flex-direction:column;padding:18px 28px 16px;min-height:170px}
 .tag{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .num{color:var(--acc)}
 .known-badge{font:500 11px var(--mono);letter-spacing:.06em;color:var(--ok);background:var(--okbg);padding:3px 8px;border-radius:999px;text-transform:uppercase}
-.body{flex:1;display:flex;align-items:center;padding:22px 0}
-.back .body{align-items:flex-start}
-.qface{font:600 clamp(22px,4vw,30px)/1.3 var(--display);margin:0;letter-spacing:-.005em}
-.ans{font-size:clamp(16px,2.4vw,18px);line-height:1.65;margin:0}
-.ans b{font-weight:600;color:var(--acc)}
+.mid{flex:1;display:flex;align-items:center;padding:14px 0}
+.qfront{font:700 clamp(22px,4vw,31px)/1.25 var(--display);margin:0;letter-spacing:-.005em}
+.qfront.long{font-size:clamp(19px,3vw,23px);line-height:1.35}
+.ans{font-size:16.5px;line-height:1.55;width:100%}
+.ans p{margin:0 0 8px}.ans p:last-child{margin-bottom:0}
+.ans ul,.ans ol{margin:4px 0 8px;padding-left:22px}.ans li{margin:3px 0}
+.ans b{color:var(--ink)}
+.backq{font:600 14px/1.4 var(--serif);color:var(--mute);margin:8px 0 0;font-style:italic}
+.back .mid{align-items:flex-start;padding-top:12px}
 .cue{font:12px var(--mono);color:var(--mute);text-align:center;margin:0;letter-spacing:.04em}
+.glare{position:absolute;inset:0;border-radius:18px;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.22),transparent 50%);mix-blend-mode:soft-light}
+.scene.hov .glare{opacity:1}
+.sw{position:absolute;top:22px;z-index:4;pointer-events:none;font:700 20px var(--display);letter-spacing:.06em;padding:6px 14px;border:3px solid;border-radius:10px;background:var(--paper)}
+.sw.ok{left:20px;color:var(--ok);transform:rotate(-12deg);opacity:var(--swr,0)}
+.sw.no{right:20px;color:var(--bad);transform:rotate(12deg);opacity:var(--swl,0)}
+.stamp{position:absolute;left:50%;top:38%;z-index:5;pointer-events:none;font:700 44px var(--display);letter-spacing:.12em;color:var(--ok);border:5px double var(--ok);border-radius:12px;padding:4px 20px;background:color-mix(in srgb,var(--paper) 70%,transparent);opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2)}
+.stamp.go{animation:stamp .45s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes stamp{to{opacity:1;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}}
+.swipe-hint{display:none;text-align:center;font:12px var(--mono);color:var(--mute);margin:6px 0 0}
+@media (hover:none){.swipe-hint{display:block}}
 
+/* Controls */
 .row{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:10px;margin-top:18px}
 .btn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 10px;font-size:15px;font-weight:600;transition:border-color .15s,transform .05s}
 .btn:hover{border-color:var(--acc)}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .btn.primary:hover{filter:brightness(1.07)}
+.btn.big{padding:14px 26px;font-size:16px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .tools{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .link{border:0;background:none;color:var(--mute);font-size:14px;padding:4px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .link:hover{color:var(--ink);text-decoration-color:var(--acc)}
 .keys{text-align:center;font:12px var(--mono);color:var(--mute);margin-top:14px}
 kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--paper)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);font:600 15px var(--serif);padding:12px 20px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:.35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:var(--shadow)}
+/* Answer key */
+.keytools{position:sticky;top:64px;z-index:20;display:flex;flex-direction:column;gap:10px;padding:12px;margin:0 0 18px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.search{display:flex;gap:8px;align-items:center}
+.search input{flex:1;min-width:0;font:16px var(--serif);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23889a8d' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+.search .btn{padding:9px 12px;font-size:14px;white-space:nowrap}
+.jumps{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.jumps a{flex:none;font:500 12.5px var(--mono);text-decoration:none;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--bg)}
+.jumps a:hover,.jumps a.on{color:var(--acc-ink);background:var(--acc);border-color:var(--acc)}
+.ksec{scroll-margin-top:190px;margin:0 0 26px}
+.ksec-h{display:flex;gap:14px;align-items:center;margin:0 0 12px}
+.ksec-h img{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.ksec-h h3{font:700 22px/1.2 var(--display);margin:0}
+.ksec-h p{margin:2px 0 0;font:12.5px var(--mono);color:var(--mute)}
+.kitem{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:0 0 8px;box-shadow:0 1px 2px rgba(0,0,0,.04);scroll-margin-top:190px}
+.kitem summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:13px 16px;font:600 16.5px/1.4 var(--serif)}
+.kitem summary::-webkit-details-marker{display:none}
+.kitem summary .kid{flex:none;font:500 12px/1.9 var(--mono);color:var(--acc);min-width:34px}
+.kitem summary::after{content:"+";margin-left:auto;flex:none;font:400 20px/1 var(--mono);color:var(--mute);transition:transform .2s}
+.kitem[open] summary::after{transform:rotate(45deg)}
+.kitem .kbody{padding:0 16px 14px 62px}
+.kitem .kbody .ans{font-size:16px}
+.kitem .study{margin-top:8px;border:0;background:none;padding:0;font:500 13px var(--mono);color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.kitem.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--acc)}}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+
+/* Test */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:var(--shadow)}
+.panel.media{padding:0;overflow:hidden}
+.panel.media .pin{padding:24px 30px 28px}
 .panel h2{font:700 28px/1.2 var(--display);margin:0 0 10px}
 .panel p{color:var(--mute);margin:0 0 20px}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
-.facts span{font:13px var(--mono);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mute)}
+.intro-img{position:relative;aspect-ratio:21/8;overflow:hidden;background:#0b2116}
+.intro-img img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.intro-badge{position:absolute;left:20px;bottom:16px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
 .qkicker{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
-.qtext{font:600 clamp(19px,3.2vw,23px)/1.4 var(--display);margin:0 0 22px;color:var(--ink)!important}
-.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 16px;margin-bottom:10px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s}
-.opt:hover:not(:disabled){border-color:var(--acc)}
+.lens{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.lens button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font:500 13.5px var(--mono);color:var(--mute);transition:.15s}
+.lens button:hover{border-color:var(--acc)}
+.lens button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lens.units-pick button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.bestline{font-size:15px;margin:0 0 20px;color:var(--mute)}.bestline b{color:var(--ink)}
+.meta .tm{display:flex;gap:14px}
+.streak{color:var(--acc);font-weight:500}
+.streak.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+.dots{display:flex;gap:3px;margin-bottom:18px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}
+.dots i.cur{background:var(--acc);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.4}}
+.qpanel{animation:enter .4s cubic-bezier(.2,.8,.2,1)}
+.qunit{display:flex;align-items:center;gap:10px;padding:12px 30px;border-bottom:1px solid var(--line);background:var(--bg);font:500 12.5px var(--mono);color:var(--mute)}
+.qunit img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.qtext{font:600 clamp(20px,3.4vw,24px)/1.4 var(--display);margin:0 0 22px;color:var(--ink)!important}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 16px;margin-bottom:10px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s,transform .12s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateX(3px)}
 .opt:disabled{cursor:default}
 .opt .l{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:500 13px var(--mono);border:1px solid var(--line);background:var(--paper);color:var(--mute)}
-.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
 .opt.ok .l{background:var(--ok);border-color:var(--ok);color:var(--paper)}
-.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .45s}
 .opt.bad .l{background:var(--bad);border-color:var(--bad);color:var(--paper)}
 .opt.dim{opacity:.55}
-.fb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
-.msg{font-weight:600;margin:0}
+@keyframes pop{40%{transform:scale(1.03)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.explain{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:14px 16px;margin:6px 0 4px;background:var(--bg);animation:enter .35s cubic-bezier(.2,.8,.2,1)}
+.explain.r{border-left-color:var(--bad)}
+.explain .msg{font-weight:600;font-size:15.5px;margin:0 0 6px}
 .msg.g{color:var(--ok)}.msg.r{color:var(--bad)}
+.explain .from{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:10px 0 4px}
+.explain .sgq{font:600 15px/1.4 var(--serif);margin:0 0 6px;color:var(--ink)}
+.explain .ans{font-size:15px;max-height:260px;overflow:auto}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.hint{font:12px var(--mono);color:var(--mute)}
 .score-ring{display:flex;align-items:center;gap:22px;margin-bottom:20px}
-.ring{--p:0;width:110px;height:110px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:radial-gradient(closest-side,var(--paper) 78%,transparent 79% 100%),conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
+.ring{--p:0;width:116px;height:116px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,var(--paper) 78%,transparent 79% 100%),conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
 .ring b{font:700 28px var(--display)}
-.miss{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--bg)}
-.miss .t{font:600 17px/1.4 var(--display);margin-bottom:8px}
-.miss .y{font-size:15px;color:var(--bad);margin-bottom:4px}
-.miss .r{font-size:15px}
-.rt{color:var(--ok);font-weight:600}
+.grade{font:700 56px/1 var(--display);color:var(--acc);display:flex;align-items:center;gap:12px}
+.newbest{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink);background:var(--acc);padding:4px 10px;border-radius:999px;animation:pop .6s .4s both}
+.results h2{margin:6px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.stats b{display:block;font:700 24px var(--display)}
+.stats span{font:12px var(--mono);color:var(--mute)}
+.brk{margin:0 0 24px}
+.brk .r{display:grid;grid-template-columns:220px 1fr 48px;gap:12px;align-items:center;font-size:14.5px;margin:9px 0}
+.brk .r b{font:500 13px var(--mono);text-align:right}
+.brk .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.brk .t span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#9df0c1));border-radius:5px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.miss{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.miss .t{font:600 16px/1.4 var(--display);margin-bottom:6px}
+.miss .c{color:var(--ok);font-size:15px}
+.miss .y{font-size:14.5px;color:var(--bad);margin-top:2px}
+.miss .study{margin-top:6px;border:0;background:none;padding:0;font:500 12.5px var(--mono);color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
-@media (max-width:560px){
-  main{padding:24px 14px 40px}
-  .face{min-height:300px;padding:22px 22px 18px}
-  .row{grid-template-columns:1fr 1fr}
-  .panel{padding:22px 20px}
-  .keys{display:none}
+/* Credits */
+.credits{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--mute)}
+.credits summary{cursor:pointer;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.credits ol{padding-left:20px;margin:14px 0 0}
+.credits li{margin-bottom:8px;line-height:1.45}
+.credits a{color:var(--acc)}
+.credits b{color:var(--ink);font-weight:600}
+
+@media (max-width:720px){
+  .units{grid-template-columns:repeat(2,1fr)}
+  .unit{height:96px}
 }
-@media (prefers-reduced-motion:reduce){.inner,.bar span{transition:none}}
+@media (max-width:640px){
+  .hero{min-height:86svh}
+  .hero-in{padding:calc(70px + env(safe-area-inset-top,0)) 18px 74px}
+  main{padding:20px 14px 40px}
+  .toolbar{margin:0 -14px 16px;padding:8px 14px}
+  .brand{display:none!important}
+  .seg button{padding:8px 11px;font-size:14px}
+  .fbody{padding:16px 20px 14px}
+  .row{grid-template-columns:1fr 1fr}
+  .panel{padding:22px 20px}.panel.media .pin{padding:20px 20px 22px}.qunit{padding:10px 20px}
+  .keys,.hint,.scroll-cue{display:none}
+  .slide{width:150px;height:96px}
+  .keytools{top:58px}
+  .kitem .kbody{padding:0 14px 12px 14px}
+  .brk .r{grid-template-columns:120px 1fr 40px;font-size:13px}
+  .grade{font-size:44px}.meta .tm{gap:10px}
+  .unit-head{flex-direction:column;gap:2px}.unit-head p{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  .inner,.bar span{transition:none}
+  .track,.scroll-cue::after,.photo.cover img,.card.enter,.qpanel,.explain,.opt.ok,.opt.bad,.dots i.cur,.kitem.flash{animation:none}
+  .rise{animation:none;opacity:1;transform:none}
+  .slides{overflow-x:auto}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="eyebrow">Biology · Test 4 study guide · Fall 2026</p>
-<h1>Biology Test 4 <em>Flashcards</em></h1>
-<p class="sub">One card for every question on the study guide. Flip a card to check yourself, mark the ones you know, then take a 20-question practice test.</p>
-
-<nav class="seg" id="modes"><button class="on">Flashcards</button><button>Test mode</button></nav>
+<header class="hero">
+  <canvas id="helix" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="eyebrow rise">Biology · Fall 2026 Final Exam</p>
+    <h1 class="rise d1">Final Exam <em>Study Guide</em></h1>
+    <p class="sub rise d2">Every question from the study guide, from the science of biology to protein synthesis. Flip through flashcards by unit, look up any answer in the answer key, then take a practice test.</p>
+    <div class="hero-stats rise d3"><span><b id="sUnits">11</b>units</span><span><b id="sCards">54</b>study-guide questions</span><span><b id="sQs">118</b>test questions</span></div>
+    <div class="hero-actions rise d4"><a class="cta main" href="#main" data-mode="0">Study flashcards →</a><a class="cta" href="#main" data-mode="1">Answer key</a><a class="cta" href="#main" data-mode="2">Practice test</a></div>
+  </div>
+  <a class="scroll-cue" href="#main" aria-label="Scroll to the flashcards"></a>
+</header>
+<div class="slides" id="slides"><div class="track" id="track"></div></div>
+<main id="main">
+<div class="toolbar" id="toolbar"><span class="brand">🧬 Bio Final</span><nav class="seg" id="modes"><button class="on">Flashcards</button><button>Answer key</button><button>Practice test</button></nav></div>
 
 <section id="study">
-  <div class="chips" id="chips"></div>
+  <div class="units" id="units"></div>
+  <div class="unit-head"><h2 id="uname"></h2><p id="uref"></p></div>
   <div class="meta"><span id="pos"></span><span id="known"></span></div>
   <div class="bar"><span id="kbar"></span></div>
-  <div class="scene">
+  <div class="scene" id="scene">
     <div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
+      <span class="sw ok">GOT IT ✓</span><span class="sw no">REVIEW ↺</span><span class="stamp" id="stamp">KNOWN</span>
       <div class="inner">
         <div class="face front">
-          <div class="tag"><span><span class="num" id="num"></span> · <span id="sec"></span></span><span id="badge"></span></div>
-          <div class="body"><p class="qface" id="fmain"></p></div>
-          <p class="cue">Tap to reveal the answer</p>
+          <div class="photo" id="fphoto"><img id="fimg" alt=""><span class="no" id="fno"></span></div>
+          <div class="fbody">
+            <div class="tag"><span><span class="num" id="num"></span> · <span id="sec"></span></span><span id="badge"></span></div>
+            <div class="mid"><p class="qfront" id="fq"></p></div>
+            <p class="cue">Tap to reveal the answer</p>
+          </div>
         </div>
         <div class="face back" aria-hidden="true">
-          <div class="tag"><span><span class="num" id="num2"></span> · Answer</span></div>
-          <div class="body"><div class="ans" id="bmain"></div></div>
-          <p class="cue">Tap to flip back</p>
+          <div class="fbody">
+            <div class="tag"><span><span class="num" id="num2"></span> · Answer</span></div>
+            <p class="backq" id="bq"></p>
+            <div class="mid"><div class="ans" id="ba"></div></div>
+            <p class="cue">Tap to flip back</p>
+          </div>
         </div>
       </div>
+      <div class="glare"></div>
     </div>
   </div>
+  <p class="swipe-hint">Swipe right if you know it · left to review again</p>
   <div class="row">
     <button class="btn" id="prev">← Back</button>
     <button class="btn" id="again">Review again</button>
@@ -154,198 +353,652 @@ kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-rad
   </div>
   <div class="tools">
     <button class="link" id="shuf">Shuffle</button>
+    <button class="link" id="unknownOnly">Only cards I don't know yet</button>
+    <button class="link" id="inkey">See this in the answer key</button>
     <button class="link" id="reset">Reset progress</button>
   </div>
-  <p class="keys"><kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>K</kbd> got it</p>
+  <p class="keys"><kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>K</kbd> got it · <kbd>R</kbd> review again · or drag the card</p>
+</section>
+
+<section id="key" hidden>
+  <div class="keytools">
+    <div class="search"><input id="q" type="search" placeholder="Search questions and answers (try “ATP” or “Golgi”)" aria-label="Search the answer key"><button class="btn" id="toggleAll">Collapse all</button></div>
+    <nav class="jumps" id="jumps" aria-label="Jump to a unit"></nav>
+  </div>
+  <div id="keylist"></div>
 </section>
 
 <section id="test" hidden></section>
+
+<details class="credits"><summary>Image credits</summary><ol id="credits"></ol></details>
 </main>
 
 <script>
-const S=["All","Inheritance","Meiosis","Cell cycle & cancer","DNA structure","DNA replication"];
+const U=[
+ {n:0,name:"All units",short:"All units",img:"u9"},
+ {n:1,name:"The Science of Biology",ref:"ch. 1, ch. 4",img:"u1a"},
+ {n:2,name:"Biomolecules and Biochemistry",ref:"ch. 2",img:"u2a"},
+ {n:3,name:"Basics of the Cell",ref:"ch. 8",img:"u3a"},
+ {n:4,name:"Photosynthesis",ref:"ch. 9",img:"u4a"},
+ {n:5,name:"Respiration and Fermentation",ref:"ch. 10",img:"u5"},
+ {n:6,name:"Digestion, Nutrition, and Blood Sugar",ref:"Biomolecules on the Menu interactive",img:"u6"},
+ {n:7,name:"The Cell Cycle",ref:"ch. 11, Cell Cycle and Cancer interactive",img:"u7a"},
+ {n:8,name:"Patterns of Inheritance",ref:"ch. 12, Teosinte Hypothesis worksheet",img:"u8"},
+ {n:9,name:"Structure of the DNA Molecule",ref:"13.1 and 13.2",img:"u9"},
+ {n:10,name:"DNA Replication",ref:"13.3",img:"u10"},
+ {n:11,name:"RNA and Protein Synthesis",ref:"ch. 14, Central Dogma flash cards",img:"u11a"}
+];
+const IMG={
+ u1a:{cap:"A food web: energy and matter pass from producers to consumers.",fit:"contain"},
+ u1b:{cap:"The nitrogen cycle: bacteria turn N₂ gas into forms plants can use.",fit:"contain"},
+ u1c:{cap:"The carbon cycle: carbon moves between the air, living things, and the ocean.",fit:"contain"},
+ u2a:{cap:"A water drop. Cohesion lets water hold together.",fit:"cover"},
+ u2b:{cap:"Hydrogen bonds (dotted lines) between polar water molecules.",fit:"contain"},
+ u3a:{cap:"An animal cell and its organelles.",fit:"contain"},
+ u3b:{cap:"A plant cell, with its cell wall, vacuole, and chloroplasts.",fit:"contain"},
+ u3c:{cap:"The fluid mosaic model: a phospholipid bilayer with proteins, carbohydrates, and cholesterol.",fit:"contain"},
+ u4a:{cap:"Green chloroplasts packed inside moss leaf cells.",fit:"cover"},
+ u4b:{cap:"Inside a chloroplast: thylakoids (light reactions) and stroma (Calvin cycle).",fit:"contain"},
+ u5:{cap:"A mitochondrion, where the Krebs cycle and electron transport chain happen.",fit:"contain"},
+ u6:{cap:"The human digestive system.",fit:"contain"},
+ u7a:{cap:"Onion root tip cells caught in different stages of mitosis.",fit:"cover"},
+ u7b:{cap:"Major events in mitosis: copied chromosomes are split into two identical cells.",fit:"contain"},
+ u8:{cap:"A Punnett square for flower color (B = purple, b = white).",fit:"contain"},
+ u9:{cap:"The DNA double helix and its paired bases.",fit:"contain"},
+ u10:{cap:"DNA replication: helicase, primase, DNA polymerase, and ligase at the replication fork.",fit:"contain"},
+ u11a:{cap:"A ribosome translating mRNA while tRNAs bring in amino acids.",fit:"contain"},
+ u11b:{cap:"Peptide synthesis: tRNA anticodons pair with mRNA codons.",fit:"contain"}
+};
+/* Cards: [unit, id, study-guide question, answer HTML, image] */
 const C=[
-[1,"Key vocabulary: Trait","A specific characteristic that varies from one individual to another, such as seed color or height."],
-[1,"Key vocabulary: Gene","A sequence of DNA that codes for a protein and so determines a trait."],
-[1,"Key vocabulary: Allele","One of the different forms of a gene (for example, the tall allele or the short allele)."],
-[1,"Key vocabulary: Heredity","The passing of traits from parents to offspring."],
-[1,"Key vocabulary: Chromosomes","Structures in the nucleus made of DNA and protein that carry the genes."],
-[1,"Key vocabulary: Homozygous","Having two identical alleles for a gene (TT or tt)."],
-[1,"Key vocabulary: Heterozygous","Having two different alleles for a gene (Tt)."],
-[1,"Key vocabulary: Dominant","An allele that is expressed whenever it is present; it masks the recessive allele."],
-[1,"Key vocabulary: Recessive","An allele that is expressed only when two copies are present (tt)."],
-[1,"Key vocabulary: Genotype","An organism’s combination of alleles, such as TT, Tt, or tt."],
-[1,"Key vocabulary: Phenotype","The physical characteristics of an organism that result from its genotype, such as tall or short."],
-[1,"Gregor Mendel’s experiments: what are the laws of inheritance that he discovered?","Mendel studied pea plants and found three principles:<br><b>Dominance</b> – some alleles are dominant, others recessive.<br><b>Segregation</b> – the two alleles for a gene separate when gametes form, so each gamete gets one. The recessive trait hidden in the F1 reappears in the F2 at about 3:1.<br><b>Independent assortment</b> – genes for different traits separate independently; a two-factor cross gives a 9:3:3:1 F2 ratio."],
-[1,"What are genotypes? How does genotype affect phenotype?","A <b>genotype</b> is an organism’s combination of alleles. It determines the <b>phenotype</b>, the trait you can see.<br>TT and Tt both give tall; tt gives short. So different genotypes can give the same phenotype, and the environment can also influence expression."],
-[1,"How do dominant and recessive alleles affect phenotype?","A <b>dominant</b> allele shows in the phenotype if even one copy is present. A <b>recessive</b> allele shows only when two copies are present (homozygous recessive).<br>A heterozygote (Tt) shows the dominant trait but still carries the recessive allele, so it can reappear in later generations."],
-[1,"How can Punnett squares be used to predict the potential genotypes of offspring?","A Punnett square shows every allele combination from the two parents’ gametes, so you can predict genotype and phenotype probabilities.<br>Tt × Tt → 1 TT : 2 Tt : 1 tt (3:1 phenotype)<br>Tt × tt → 1 Tt : 1 tt (1:1)<br>It predicts probabilities, not guaranteed results; more offspring gets closer to the prediction."],
-[1,"As the number of genes that differ between parents increases, how does that affect the variability of the offspring?","Variability increases dramatically: more differing genes means many more kinds of gametes and offspring.<br>A parent heterozygous for n genes makes 2ⁿ gamete types. RrYy makes 4 (RY, Ry, rY, ry), giving a 16-box square and 4 phenotypes.<br>Polygenic traits show a wide range of phenotypes."],
-[2,"What is meiosis?","The process that halves the chromosome number: homologous chromosomes separate in a diploid cell, producing haploid gametes.<br>DNA is replicated once, then there are two divisions (meiosis I and II), giving four genetically different haploid cells."],
-[2,"What are “homologous pairs” of chromosomes?","The two chromosomes of a pair, one from each parent, with the same size, shape, and genes in the same order (the alleles may differ).<br>Humans have 23 pairs (46 chromosomes)."],
-[2,"What happens during each phase of meiosis?","<b>Interphase I:</b> DNA is replicated.<br><b>Meiosis I</b> (separates homologous chromosomes)<br>Prophase I: chromosomes condense, homologs pair into tetrads, crossing over<br>Metaphase I: tetrads line up at the middle<br>Anaphase I: homologous chromosomes move apart<br>Telophase I/cytokinesis: two haploid cells<br><b>Meiosis II</b> (separates sister chromatids; no DNA replication)<br>Prophase II: spindle forms<br>Metaphase II: chromosomes line up singly<br>Anaphase II: sister chromatids separate<br>Telophase II/cytokinesis: four haploid cells"],
-[2,"Why are gametes necessary for sexual reproduction?","Gametes (sperm and egg) are haploid, so when they fuse at fertilization the offspring gets the full diploid number. Without them, the chromosome number would double every generation.<br>Fertilization also combines DNA from two parents, adding variation."],
-[2,"What does diploid and haploid mean?","<b>Diploid (2N):</b> two complete sets of chromosomes, one from each parent.<br><b>Haploid (N):</b> one set of chromosomes.<br>In humans, body cells are diploid (46) and gametes are haploid (23)."],
-[2,"What happens during “crossing over”? How does crossing over affect the genetic variability of gametes?","In prophase I, paired homologous chromosomes exchange sections of their chromatids.<br>This creates new combinations of alleles on each chromosome, so gametes are more genetically varied. (Independent assortment adds even more variation.)"],
-[2,"Contrast meiosis and mitosis.","<b>Mitosis:</b> body cells; one division; 2 cells; diploid and identical to the parent cell; no pairing or crossing over; for growth and repair.<br><b>Meiosis:</b> reproductive organs; two divisions; 4 cells; haploid and genetically different; homologs pair and cross over; makes gametes."],
-[3,"Why do cells need to divide?","To grow, to replace worn-out or damaged cells, and (in single-celled organisms) to reproduce.<br>Cells can’t just keep growing: volume increases faster than surface area, so material exchange slows, and the DNA can’t meet the cell’s needs."],
-[3,"What is the cell cycle? What are the major phases and what happens during each phase?","The series of events cells go through as they grow and divide.<br><b>G1:</b> cell grows, makes new proteins and organelles<br><b>S:</b> DNA is copied<br><b>G2:</b> final preparation for division<br>(G1, S, and G2 together are interphase)<br><b>M phase:</b> mitosis, then cytokinesis"],
-[3,"What are the observable characteristics of a cell during each phase of mitosis?","<b>Interphase:</b> visible nucleus and nucleolus; chromosomes not visible<br><b>Prophase:</b> condensed chromosomes visible; nucleolus gone; nuclear envelope breaking down<br><b>Metaphase:</b> chromosomes lined up across the middle<br><b>Anaphase:</b> V-shaped chromosomes moving to opposite sides; cell elongating<br><b>Telophase:</b> two groups of chromosomes at opposite ends; new nuclear envelopes; cell plate in plant cells"],
-[3,"What happens during each phase of mitosis?","<b>Prophase:</b> chromosomes condense (two sister chromatids each), spindle forms, nuclear envelope breaks down<br><b>Metaphase:</b> spindle fibers attach to centromeres and line chromosomes up at the middle<br><b>Anaphase:</b> sister chromatids separate and are pulled to opposite ends<br><b>Telophase:</b> chromosomes uncoil, spindle breaks down, two nuclear envelopes re-form<br>Then <b>cytokinesis</b> splits the cytoplasm (cell plate in plants, pinching in animals)."],
-[3,"How specifically is the cell cycle regulated?","By regulatory proteins:<br><b>Cyclins</b> – proteins that rise and fall in a pattern and regulate the timing of the cycle (they work with enzymes called CDKs)<br><b>Internal regulators</b> – respond to events inside the cell (checkpoints check that DNA is replicated and chromosomes are attached to the spindle)<br><b>External regulators</b> – growth factors speed up division; contact with neighboring cells tells a cell to stop (contact inhibition)"],
-[3,"What happens if those regulatory mechanisms fail?","Cells divide uncontrollably, which can lead to cancer. The cells ignore the signals that tell them to stop and keep multiplying, forming a mass of cells called a tumor."],
-[3,"What are proto-oncogenes and tumor suppressor genes?","<b>Proto-oncogenes:</b> normal genes that help promote cell division (the gas pedal). A mutation can turn one into an oncogene that is stuck “on.”<br><b>Tumor suppressor genes:</b> normal genes that help prevent cell division (the brakes). If a mutation stops them working, damaged cells are not stopped from dividing."],
-[3,"How are cancer cells different from non-cancerous cells?","Cancer cells have lost the normal controls on the cell cycle, so they divide uncontrollably.<br>They ignore stop signals (including contact inhibition), form tumors, and can spread to other parts of the body (metastasis). They take nutrients from healthy cells and often don’t do the specialized job of a normal cell."],
-[3,"What is the function of the p53 gene and what happens if it has a mutation?","p53 is a tumor suppressor gene. Its protein is an internal regulator: if DNA is damaged, it stops the cell cycle so the damage can be repaired, or triggers the cell to self-destruct (apoptosis).<br>If p53 is mutated, cells with damaged DNA keep dividing, mutations pile up, and cancer can result. Damaged p53 is found in about half of human cancers."],
-[4,"What are the components (nucleotides and backbone) of the DNA molecule?","DNA is a chain of <b>nucleotides</b>: a five-carbon sugar (deoxyribose), a phosphate group, and a nitrogenous base (A, G, C, or T).<br>The <b>backbone</b> of each strand is alternating sugar and phosphate; the bases point inward and are joined by hydrogen bonds, forming the double helix (twisted ladder)."],
-[4,"Who were the scientists who discovered the double helix structure of DNA?","James Watson and Francis Crick built the double helix model in 1953, using X-ray diffraction images made by Rosalind Franklin (with Maurice Wilkins). Franklin’s image showed DNA’s helical shape."],
-[4,"What is Chargaff’s rule? What nucleotides pair? Why was it significant for the discovery of the double helix?","In DNA, the amount of A equals T, and the amount of G equals C. So <b>A pairs with T</b> and <b>G pairs with C</b> (two hydrogen bonds for A–T, three for G–C).<br>It gave Watson and Crick the key clue for base pairing, explaining how the strands fit together and are complementary."],
-[4,"Why is it necessary for DNA to be double stranded instead of just a single strand like RNA?","Each strand is a template for the other, so DNA can be copied accurately and damage can be repaired using the matching strand.<br>The bases are protected inside the backbone, making DNA stable for long-term storage. RNA is a single-stranded working copy, not meant for permanent storage."],
-[4,"What are the 5′ and 3′ ends of the strand?","The two different ends of a DNA strand: the <b>5′ end</b> has a phosphate group on the 5′ carbon of the sugar; the <b>3′ end</b> has a hydroxyl group (–OH) on the 3′ carbon.<br>The strands run in opposite directions (antiparallel). DNA polymerase can only add nucleotides to the 3′ end, so DNA is built 5′ to 3′."],
-[5,"What is the role/function of DNA polymerase?","The main enzyme of replication. It joins new nucleotides to the growing strand, matching each to the template (A with T, G with C).<br>It adds only to the 3′ end and proofreads, so very few errors are made."],
-[5,"What is the role/function of helicase?","Helicase unwinds the double helix by breaking the hydrogen bonds between base pairs, separating the two strands. This opens a replication fork so each strand can be used as a template."],
-[5,"How does DNA replication work? What are the steps?","Replication happens in the S phase and is <b>semiconservative</b> (each new molecule has one old strand and one new strand).<br>1. Helicase unwinds the DNA at many points, forming replication forks<br>2. Primers attach to each template strand<br>3. DNA polymerase adds complementary nucleotides (one strand built continuously, the other in short pieces)<br>4. Polymerase proofreads and the pieces are sealed together<br>5. Result: two identical DNA molecules"],
-[5,"How are primers involved in DNA replication?","Primers are short segments of RNA that attach to the template strand to start replication. DNA polymerase can’t begin a new strand from scratch; it needs an existing 3′ end, and the primer supplies it. Primers are later replaced with DNA."]
+[1,"1a","What are the characteristics of living things?",
+"<p>All living things share these characteristics:</p><ul><li>Made of one or more <b>cells</b></li><li><b>Reproduce</b> (sexually or asexually)</li><li>Based on a universal <b>genetic code (DNA)</b></li><li><b>Grow and develop</b></li><li><b>Obtain and use materials and energy</b></li><li><b>Respond</b> to their environment</li><li>Maintain a stable internal environment (<b>homeostasis</b>)</li><li>As a group, <b>change over time</b> (evolve)</li></ul>","u1a"],
+[1,"1b","What is the scientific method?",
+"<p>An organized way of answering questions about the natural world using evidence:</p><ul><li><b>Observe</b> and ask a question</li><li>Form a <b>hypothesis</b>: a testable, possible explanation</li><li>Test it with a <b>controlled experiment</b>: change one <b>independent variable</b>, measure the <b>dependent variable</b>, and keep everything else (controlled variables) the same</li><li><b>Analyze data</b> and <b>draw conclusions</b></li><li><b>Communicate</b> results so others can repeat and check them</li></ul>","u1c"],
+[1,"1c","Diagram the cycle of matter and energy flowing between autotrophs and heterotrophs.",
+"<p><b>Energy flows one way; matter cycles.</b></p><ul><li><b>Sun → autotrophs:</b> producers use light, CO₂, and H₂O in photosynthesis to make <b>glucose + O₂</b></li><li><b>Autotrophs → heterotrophs:</b> consumers eat producers (or other consumers) and use the glucose + O₂ in cellular respiration</li><li><b>Heterotrophs → autotrophs:</b> respiration releases <b>CO₂ + H₂O</b>, which producers reuse; decomposers return nutrients to the soil</li><li>At every step some energy is <b>lost as heat</b> (only about 10% passes to the next level), so energy must keep coming in from the sun</li></ul>","u1c"],
+[1,"1d","Why is nitrogen an essential nutrient for living organisms? Which group of organisms (autotrophs or heterotrophs) has a hard time getting enough nitrogen? Which group has an excess of nitrogen and has to eliminate it as waste?",
+"<ul><li><b>Why it's essential:</b> nitrogen is needed to build <b>proteins</b> (every amino acid has nitrogen) and <b>nucleic acids</b> (DNA and RNA bases), plus ATP</li><li><b>Hard time getting enough: autotrophs</b> (plants). The air is 78% N₂, but plants can't use N₂ gas. They depend on <b>nitrogen-fixing bacteria</b> to turn it into ammonia and nitrates, so nitrogen is often a <b>limiting nutrient</b> for plants</li><li><b>Excess nitrogen: heterotrophs</b> (animals). They eat protein-rich food with more nitrogen than they need. Breaking down extra amino acids makes toxic <b>ammonia</b>, which is converted to <b>urea</b> (or uric acid) and excreted in <b>urine</b></li></ul>","u1b"],
+
+[2,"2a","What are the properties of water?",
+"<p>Water is a <b>polar</b> molecule (slightly − oxygen, slightly + hydrogens), so its molecules form <b>hydrogen bonds</b>. This gives water its properties:</p><ul><li><b>Cohesion:</b> water sticks to itself (surface tension)</li><li><b>Adhesion:</b> water sticks to other surfaces (capillary action)</li><li><b>High specific heat:</b> it resists temperature change, keeping organisms and climates stable</li><li><b>Universal solvent:</b> it dissolves many polar and ionic substances</li><li><b>Ice is less dense than liquid water</b>, so it floats and insulates lakes</li><li><b>Evaporative cooling:</b> evaporation takes a lot of heat (like sweating)</li></ul>","u2b"],
+[2,"2b","What are the 4 major types of biomolecules and what are their roles in living things?",
+"<ul><li><b>Carbohydrates</b> (monomer: monosaccharides like glucose): <b>quick energy</b> and structure (cellulose in plant cell walls). Stored as starch (plants) or glycogen (animals)</li><li><b>Lipids</b> (fatty acids + glycerol): <b>long-term energy storage</b>, <b>cell membranes</b> (phospholipids), insulation, and some hormones (steroids)</li><li><b>Proteins</b> (monomer: amino acids): <b>enzymes</b>, structure (muscle, hair), transport (hemoglobin), defense (antibodies), and signals</li><li><b>Nucleic acids</b> (monomer: nucleotides): <b>store and transmit genetic information</b> (DNA, RNA)</li></ul>","u2a"],
+[2,"2c","What is an enzyme?",
+"<p>An enzyme is a <b>protein that acts as a catalyst</b>: it <b>speeds up a chemical reaction by lowering its activation energy</b>.</p><ul><li>The reactant (<b>substrate</b>) fits into the enzyme's <b>active site</b>, like a lock and key</li><li>Each enzyme is <b>specific</b> to its substrate</li><li>Enzymes are <b>not used up</b>, so they can be reused</li><li><b>Temperature and pH</b> affect them. Extreme conditions <b>denature</b> the enzyme (change its shape), so the substrate no longer fits</li></ul>","u2a"],
+[2,"2d","What is the pH scale? What does the “H” stand for?",
+"<ul><li>The pH scale (0–14) measures the <b>concentration of hydrogen ions (H⁺)</b> in a solution</li><li><b>“H” stands for hydrogen</b> (pH = “potential of hydrogen”)</li><li><b>7 = neutral</b> (pure water)</li><li><b>Below 7 = acidic</b>: more H⁺ (stomach acid ≈ 2)</li><li><b>Above 7 = basic</b> (alkaline): fewer H⁺, more OH⁻ (bleach ≈ 13)</li><li>Each step is a <b>10× change</b>, so pH 3 is 10 times more acidic than pH 4</li><li><b>Buffers</b> help keep the body's pH stable (blood ≈ 7.4)</li></ul>","u2b"],
+[2,"2e","What do the following terms mean? → solute, solvent, hypotonic, hypertonic, isotonic",
+"<ul><li><b>Solute:</b> the substance being dissolved (salt, sugar)</li><li><b>Solvent:</b> the substance that does the dissolving (usually water)</li><li><b>Hypotonic:</b> the solution has a <b>lower</b> solute concentration than the cell, so water moves <b>into</b> the cell and it <b>swells</b> (animal cells can burst)</li><li><b>Hypertonic:</b> the solution has a <b>higher</b> solute concentration than the cell, so water moves <b>out</b> and the cell <b>shrinks</b></li><li><b>Isotonic:</b> <b>equal</b> concentrations, so there is <b>no net movement</b> of water and the cell stays the same size</li></ul><p>Water always moves by <b>osmosis</b> toward the side with more solute.</p>","u2a"],
+
+[3,"3a","What are the 3 principles of cell theory?",
+"<ol><li><b>All living things are made of cells.</b></li><li><b>Cells are the basic units of structure and function</b> in living things.</li><li><b>New cells are produced from existing cells.</b></li></ol>","u3a"],
+[3,"3b","What is the difference between a prokaryotic cell and a eukaryotic cell?",
+"<ul><li><b>Prokaryotic:</b> <b>no nucleus</b> (DNA floats in the cytoplasm) and <b>no membrane-bound organelles</b>; smaller and simpler. Examples: <b>bacteria</b> and archaea</li><li><b>Eukaryotic:</b> <b>has a nucleus</b> and <b>membrane-bound organelles</b> (mitochondria, ER, Golgi…); larger and more complex. Examples: <b>plants, animals, fungi, protists</b></li><li><b>Both have:</b> a cell membrane, cytoplasm, ribosomes, and DNA</li></ul>","u3b"],
+[3,"3c-1","What is the role/function of the cell membrane?",
+"<p>The <b>cell membrane</b> is a thin, flexible barrier around every cell. It is <b>selectively permeable</b>: it <b>controls what enters and leaves the cell</b>, and it protects and supports the cell.</p>","u3c"],
+[3,"3c-2","What is the role/function of the cell wall?",
+"<p>The <b>cell wall</b> is a strong, rigid layer <b>outside the cell membrane</b> that <b>supports, shapes, and protects</b> the cell. It is found in <b>plants</b> (made of cellulose), fungi, and bacteria, <b>but not in animal cells</b>.</p>","u3b"],
+[3,"3c-3","What is the role/function of the nucleus?",
+"<p>The <b>nucleus</b> is the cell's <b>control center</b>. It <b>contains the cell's DNA</b> (chromosomes) and <b>controls the cell's activities</b> by controlling which proteins are made. It is surrounded by a nuclear envelope with pores, and the nucleolus inside makes ribosomes.</p>","u3a"],
+[3,"3c-4","What is the role/function of ribosomes?",
+"<p><b>Ribosomes</b> are where <b>proteins are made</b> (assembled from amino acids following mRNA instructions, which is translation). They float free in the cytoplasm or sit on the rough ER, and are found in <b>all cells</b>, prokaryotes included.</p>","u3a"],
+[3,"3c-5","What is the role/function of the endoplasmic reticulum?",
+"<ul><li>A network of internal membranes where parts of the cell membrane and other molecules are <b>made and modified</b></li><li><b>Rough ER</b> is covered in ribosomes: it makes and modifies <b>proteins</b></li><li><b>Smooth ER</b> has no ribosomes: it makes <b>lipids</b> and helps break down toxins</li><li>Products are sent on to the Golgi apparatus</li></ul>","u3a"],
+[3,"3c-6","What is the role/function of the Golgi apparatus?",
+"<p>The <b>Golgi apparatus</b> <b>modifies, sorts, and packages proteins and lipids</b> from the ER, then ships them in vesicles to where they're needed: other organelles, storage, or out of the cell. It's like the cell's <b>post office</b>.</p>","u3a"],
+[3,"3c-7","What is the role/function of the cytoskeleton?",
+"<p>The <b>cytoskeleton</b> is a <b>network of protein filaments</b> (microfilaments and microtubules) that <b>gives the cell its shape and support</b>, <b>helps it move</b> (cilia, flagella), and acts as tracks for <b>moving organelles</b> and materials. It also forms the spindle during cell division.</p>","u3a"],
+[3,"3c-8","What is the role/function of the cytoplasm?",
+"<p>The <b>cytoplasm</b> is the <b>jelly-like fluid inside the cell membrane</b> (outside the nucleus) that <b>holds the organelles</b>. Many chemical reactions, like glycolysis, happen there.</p>","u3a"],
+[3,"3d","What is the structure of the cell membrane? What is the “fluid mosaic model” of cell membranes?",
+"<ul><li><b>Structure:</b> a <b>phospholipid bilayer</b>. Each phospholipid has a <b>hydrophilic (water-loving) head</b> facing the water outside or inside the cell and <b>hydrophobic (water-fearing) tails</b> pointing inward</li><li><b>Proteins</b> are embedded in it (channels, pumps, receptors), with <b>carbohydrate chains</b> (ID tags) and <b>cholesterol</b></li><li><b>Fluid mosaic model:</b> <b>“fluid”</b> because the phospholipids and proteins can <b>move sideways</b> and flow; <b>“mosaic”</b> because the membrane is <b>made of many different molecules</b>, like tiles in a mosaic</li></ul>","u3c"],
+
+[4,"4a","What are the inputs and outputs of photosynthesis?",
+"<p><b>6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂</b></p><ul><li><b>Inputs (reactants):</b> carbon dioxide, water, and light energy</li><li><b>Outputs (products):</b> glucose (sugar) and oxygen</li><li>Happens in the <b>chloroplasts</b> of plants and algae</li></ul>","u4a"],
+[4,"4b","What do plants do with the sugars they make from photosynthesis?",
+"<ul><li><b>Cellular respiration:</b> plants break glucose down to make <b>ATP</b>, the same way animals do</li><li><b>Build structures:</b> glucose is linked into <b>cellulose</b> for cell walls</li><li><b>Store energy:</b> extra glucose is stored as <b>starch</b> (in roots, seeds, tubers)</li><li><b>Make other molecules:</b> sugars are used to build proteins, lipids, and nucleic acids</li><li><b>Transport:</b> sugar (sucrose) is moved through the plant to non-green parts like roots</li></ul>","u4a"],
+[4,"4c","How is energy transformed during photosynthesis? (In other words, what is the flow of energy? In what form does it enter a leaf? What happens to it? Where is that energy stored once the sun goes down?)",
+"<ul><li><b>Enters as light energy</b> (sunlight) absorbed by chlorophyll</li><li>The <b>light reactions</b> convert it into <b>short-term chemical energy</b> in <b>ATP and NADPH</b></li><li>The <b>Calvin cycle</b> uses ATP and NADPH to build <b>glucose</b></li><li><b>After sunset</b>, the energy is stored as <b>chemical energy in the bonds of glucose</b> (and starch)</li></ul><p><b>Light energy → chemical energy (ATP/NADPH) → chemical energy in glucose</b></p>","u4b"],
+[4,"4d","What is the role of chlorophyll in photosynthesis?",
+"<p><b>Chlorophyll</b> is the main <b>pigment</b> in the <b>thylakoid membranes</b> of chloroplasts. It <b>absorbs light energy</b>, mostly <b>blue and red</b> light, and uses it to energize electrons that <b>power the light-dependent reactions</b>. It <b>reflects green light</b>, which is why plants look green.</p>","u4b"],
+[4,"4e","What are the light reactions and light independent reactions in photosynthesis?",
+"<ul><li><b>Light-dependent reactions</b> (in the <b>thylakoid membranes</b>): use <b>light</b> and <b>water</b>. Water is split, <b>releasing O₂</b>, and the energy is captured in <b>ATP and NADPH</b></li><li><b>Light-independent reactions / Calvin cycle</b> (in the <b>stroma</b>): use the <b>ATP and NADPH</b> plus <b>CO₂</b> to <b>build glucose</b>. They don't need light directly</li></ul>","u4b"],
+
+[5,"5a","What is ATP? How is it used and regenerated by the cell?",
+"<ul><li><b>ATP (adenosine triphosphate)</b> is the cell's main <b>energy-carrying molecule</b>: <b>adenine + ribose + 3 phosphate groups</b></li><li><b>Used:</b> the cell breaks the bond to the <b>third phosphate</b>, releasing energy for work like muscle contraction, active transport, and building molecules. ATP → <b>ADP + P</b></li><li><b>Regenerated:</b> energy from breaking down food (<b>cellular respiration</b>) is used to <b>add a phosphate back to ADP</b>, making ATP again. It's like recharging a battery</li></ul>","u5"],
+[5,"5b","How is energy transformed in cellular respiration? (In other words, what is the flow of energy? In what form does it enter a cell? What happens to it? Where is that energy stored so the cell can use it?)",
+"<ul><li><b>Enters as chemical energy in food</b>, mainly <b>glucose</b></li><li><b>Glycolysis</b> and the <b>Krebs cycle</b> break glucose apart step by step, transferring its energy to <b>electron carriers (NADH, FADH₂)</b> and a little ATP</li><li>The <b>electron transport chain</b> uses those electrons to make lots of <b>ATP</b>, with oxygen as the final electron acceptor</li><li>Energy is <b>stored in ATP</b> for the cell to use; some is <b>lost as heat</b></li></ul><p><b>Chemical energy in glucose → NADH/FADH₂ → chemical energy in ATP (+ heat)</b></p>","u5"],
+[5,"5c","When do human cells use fermentation? When do they use aerobic respiration? What are the inputs (reagents) and outputs (products) of both processes?",
+"<ul><li><b>Aerobic respiration</b> is used <b>when oxygen is available</b> (most of the time):<br><b>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~36 ATP</b></li><li><b>Lactic acid fermentation</b> is used <b>when oxygen is in short supply</b>, like in <b>muscle cells during intense exercise</b>:<br><b>Glucose → lactic acid + 2 ATP</b> (no oxygen needed; it regenerates NAD⁺ so glycolysis can keep going)</li><li>Fermentation is fast but makes <b>far less ATP</b> (2 vs. ~36)</li></ul>","u5"],
+[5,"5d","What are the 3 stages of aerobic respiration and what happens during each phase?",
+"<ol><li><b>Glycolysis</b> (cytoplasm): glucose is split into <b>2 pyruvate</b>, making a net <b>2 ATP</b> and 2 NADH. It needs no oxygen</li><li><b>Krebs (citric acid) cycle</b> (mitochondrial <b>matrix</b>): pyruvate is broken down, releasing <b>CO₂</b> and loading electron carriers <b>NADH and FADH₂</b> (+2 ATP)</li><li><b>Electron transport chain</b> (<b>inner mitochondrial membrane</b>): electrons from NADH/FADH₂ power <b>ATP synthase</b> to make about <b>32 ATP</b>. <b>Oxygen</b> is the final electron acceptor, forming <b>water</b></li></ol>","u5"],
+
+[6,"6a","How does the body digest and metabolize the 3 primary nutrient biomolecules? (carbohydrates, lipids, proteins)",
+"<ul><li><b>Carbohydrates:</b> digestion starts in the <b>mouth</b> (amylase in saliva) and finishes in the <b>small intestine</b>. They are broken into <b>simple sugars (glucose)</b>, absorbed into the blood, and used for <b>cellular respiration</b> or stored as <b>glycogen</b></li><li><b>Lipids:</b> in the <b>small intestine</b>, <b>bile</b> (from the liver/gallbladder) emulsifies fats and <b>lipase</b> (from the pancreas) breaks them into <b>fatty acids and glycerol</b>. They are used for energy storage, membranes, and hormones</li><li><b>Proteins:</b> digestion starts in the <b>stomach</b> (pepsin + acid) and finishes in the small intestine. They are broken into <b>amino acids</b>, which the body uses to <b>build its own proteins</b>. Extra nitrogen is removed as urea</li></ul>","u6"],
+[6,"6b","How does the body deal with energy/food surpluses and deficits?",
+"<ul><li><b>Surplus (extra food):</b> insulin helps store extra glucose as <b>glycogen</b> in the <b>liver and muscles</b>. Once glycogen stores are full, the rest is converted to <b>fat</b> and stored in <b>adipose (fat) tissue</b></li><li><b>Deficit (not enough food):</b> the body breaks down stored <b>glycogen</b> first, then <b>fat</b> (fatty acids), and finally <b>protein</b> (muscle) for energy</li></ul>","u6"],
+[6,"6c","How does the body regulate blood sugar? What organs and hormones are involved?",
+"<p>Blood sugar is kept in balance by <b>negative feedback</b> (homeostasis):</p><ul><li><b>Blood sugar too high</b> (after eating): the <b>pancreas</b> releases <b>insulin</b>, so body cells take in glucose and the <b>liver</b> stores it as glycogen. Blood sugar <b>drops</b></li><li><b>Blood sugar too low</b> (between meals): the <b>pancreas</b> releases <b>glucagon</b>, so the <b>liver</b> breaks glycogen down into glucose and releases it. Blood sugar <b>rises</b></li><li><b>Organs:</b> pancreas and liver (plus muscle and fat tissue). <b>Hormones:</b> insulin and glucagon</li><li>When this system fails, the result is <b>diabetes</b></li></ul>","u6"],
+
+[7,"7a","What is the eukaryotic cell cycle?",
+"<p>The <b>cell cycle</b> is the series of events a cell goes through as it <b>grows and divides</b>:</p><ul><li><b>Interphase:</b> <b>G₁</b> (cell growth) → <b>S</b> (DNA is copied) → <b>G₂</b> (preparing to divide)</li><li><b>M phase:</b> <b>mitosis</b> (the nucleus divides) + <b>cytokinesis</b> (the cytoplasm divides)</li><li>The result is <b>two identical daughter cells</b>. The cycle is controlled by checkpoints and regulatory proteins (cyclins)</li></ul>","u7b"],
+[7,"7b","What happens during mitosis and interphase?",
+"<ul><li><b>Interphase</b> (most of the cell's life): the cell <b>grows</b>, carries out normal functions, <b>copies its DNA</b> (S phase), and makes organelles to <b>prepare for division</b></li><li><b>Mitosis</b> (division of the nucleus):<ol><li><b>Prophase:</b> chromosomes condense, the spindle forms, and the nuclear envelope breaks down</li><li><b>Metaphase:</b> chromosomes <b>line up in the middle</b></li><li><b>Anaphase:</b> sister chromatids are <b>pulled apart</b> to opposite poles</li><li><b>Telophase:</b> nuclear envelopes re-form and the chromosomes uncoil</li></ol></li><li><b>Cytokinesis</b> then splits the cytoplasm, giving <b>2 identical cells</b></li></ul>","u7a"],
+[7,"7c","What are proto-oncogenes and tumor suppressor genes and how do they regulate the cell cycle?",
+"<ul><li><b>Proto-oncogenes</b> are normal genes that <b>promote cell division</b> (the cell's <b>gas pedal</b>). If mutated, they become <b>oncogenes</b> that are stuck “on,” telling the cell to divide nonstop</li><li><b>Tumor suppressor genes</b> (like <b>p53</b>) <b>slow or stop cell division</b>, fix damaged DNA, or trigger cell death (apoptosis). They are the cell's <b>brakes</b>. If mutated, the brakes fail</li><li><b>Cancer</b> is <b>uncontrolled cell division</b> that results when mutations build up in these genes, forming tumors</li></ul>","u7a"],
+
+[8,"8a","What are genes, alleles, and chromosomes?",
+"<ul><li><b>Gene:</b> a segment of DNA that <b>codes for a protein</b>, which determines a <b>trait</b></li><li><b>Allele:</b> a <b>different version of a gene</b> (e.g. a purple-flower allele vs. a white-flower allele). You get one allele from each parent</li><li><b>Chromosome:</b> a long, tightly coiled <b>molecule of DNA</b> (with proteins) that <b>carries many genes</b>. Humans have 46 chromosomes (23 pairs)</li></ul>","u8"],
+[8,"8b","How does genotype affect phenotype?",
+"<ul><li><b>Genotype</b> = the <b>alleles</b> an organism has (e.g. <b>Tt</b>)</li><li><b>Phenotype</b> = the <b>physical trait</b> it shows (e.g. <b>tall</b>)</li><li>The genotype determines which <b>proteins</b> are made, and those proteins produce the phenotype</li><li>A <b>dominant</b> allele masks a recessive one, so <b>different genotypes can have the same phenotype</b> (TT and Tt are both tall). The environment can also affect phenotype</li></ul>","u8"],
+[8,"8c","What do the terms heterozygous and homozygous mean? Dominant and recessive?",
+"<ul><li><b>Homozygous:</b> two <b>identical</b> alleles for a trait (<b>TT</b> or <b>tt</b>), also called purebred</li><li><b>Heterozygous:</b> two <b>different</b> alleles (<b>Tt</b>), also called a hybrid</li><li><b>Dominant</b> (capital letter): the allele that <b>shows whenever it is present</b>, masking the other allele</li><li><b>Recessive</b> (lowercase letter): the allele that <b>only shows when there are two copies</b> (tt)</li></ul>","u8"],
+[8,"8d","How is a Punnett square used to predict allele combinations?",
+"<ul><li>Write one parent's possible <b>gametes (alleles)</b> across the <b>top</b> and the other parent's down the <b>side</b></li><li>Fill each box with one allele from the top and one from the side, which gives the <b>possible genotypes of the offspring</b></li><li>Each box is a <b>¼ (25%) chance</b>, so you can predict <b>genotype and phenotype ratios</b></li><li>Example: <b>Tt × Tt → 1 TT : 2 Tt : 1 tt</b>, so 3 tall : 1 short (¼ short)</li></ul>","u8"],
+[8,"8e","How does the number of genes that are different between parents affect the variability of the offspring? (x = 1/zʷ formula)",
+"<ul><li>The more genes that differ between the parents, the <b>more possible combinations</b> there are, so the offspring are <b>much more variable</b></li><li>In <b>x = 1/zʷ</b>: <b>w</b> = the number of genes that differ, <b>z</b> = the number of possible combinations for each gene (4 boxes in a one-gene Punnett square), and <b>x</b> = the fraction of offspring expected to <b>look like one of the parents</b></li><li>Because w is an exponent, x <b>shrinks very fast</b>: 1 gene → 1/4, 2 genes → 1/16, 5 genes → 1/1,024</li><li>In the <b>Teosinte Hypothesis</b>, about 1 in 500 offspring of a maize × teosinte cross looked like a parent, which suggests only <b>about 4–5 genes</b> separate maize from teosinte</li></ul>","u8"],
+
+[9,"9a","What are the components (nucleotides and backbone) of the DNA molecule?",
+"<ul><li>DNA is made of <b>nucleotides</b>. Each nucleotide has <b>3 parts</b>: a <b>deoxyribose sugar</b>, a <b>phosphate group</b>, and a <b>nitrogen base</b> (<b>A, T, G, or C</b>)</li><li>The <b>backbone</b> of each strand is made of <b>alternating sugar and phosphate groups</b>, held by strong covalent bonds</li><li>The <b>bases point inward</b> and pair across the two strands with <b>hydrogen bonds</b>, like the rungs of a twisted ladder</li></ul>","u9"],
+[9,"9b","Who were the scientists who discovered the double helix structure of DNA?",
+"<ul><li><b>James Watson and Francis Crick</b> built the double helix model in <b>1953</b></li><li>They relied on <b>Rosalind Franklin's</b> X-ray diffraction image (<b>Photo 51</b>), which showed an X-shaped, helical pattern, with help from <b>Maurice Wilkins</b></li><li>They also used <b>Erwin Chargaff's</b> base-pairing data</li></ul>","u9"],
+[9,"9c","What is Chargaff's rule? What nucleotides pair? Why was it significant for the discovery of the double helix?",
+"<ul><li><b>Chargaff's rule:</b> in DNA, the amount of <b>adenine = thymine</b> and <b>guanine = cytosine</b> (%A = %T, %G = %C)</li><li><b>Base pairs:</b> <b>A pairs with T</b> (2 hydrogen bonds) and <b>G pairs with C</b> (3 hydrogen bonds)</li><li><b>Significance:</b> the equal amounts suggested the bases <b>come in matching pairs</b>, which helped <b>Watson and Crick</b> figure out how the two strands fit together in the double helix</li></ul>","u9"],
+[9,"9d","Why is it necessary for DNA to be double stranded instead of just a single strand like RNA?",
+"<ul><li>Each strand is <b>complementary</b>, so it can serve as a <b>template</b> to <b>copy</b> the DNA accurately during replication</li><li>If one strand is damaged, the cell can use the other strand to <b>repair</b> it</li><li>The double helix keeps the bases <b>protected on the inside</b> and is more <b>stable</b>, which suits DNA's job as the <b>permanent, long-term</b> store of genetic information</li><li>RNA is a <b>temporary</b> working copy, so a single strand is enough</li></ul>","u9"],
+[9,"9e","What are the 5′ and 3′ ends of the strand?",
+"<ul><li>The names come from the numbered <b>carbons of the deoxyribose sugar</b></li><li><b>5′ end:</b> has a free <b>phosphate group</b> attached to the 5th carbon</li><li><b>3′ end:</b> has a free <b>–OH (hydroxyl) group</b> on the 3rd carbon</li><li>The two strands are <b>antiparallel</b>: one runs 5′→3′ and the other 3′→5′</li><li>DNA polymerase can only add nucleotides to the <b>3′ end</b>, so new DNA is always built <b>5′→3′</b></li></ul>","u9"],
+
+[10,"10a","What is the role/function of DNA polymerase?",
+"<p><b>DNA polymerase</b> is the enzyme that <b>builds the new DNA strand</b>. It <b>adds complementary nucleotides</b> (A with T, G with C) to the 3′ end of the growing strand, using the old strand as a <b>template</b>. It also <b>proofreads</b> and fixes mistakes.</p>","u10"],
+[10,"10b","What is the role/function of helicase?",
+"<p><b>Helicase</b> is the enzyme that <b>unwinds and unzips the double helix</b> by <b>breaking the hydrogen bonds</b> between base pairs. This separates the two strands and forms a <b>replication fork</b>, so each strand can be copied.</p>","u10"],
+[10,"10c","How does DNA replication work? What are the steps?",
+"<ol><li><b>Helicase</b> unwinds and unzips the DNA at the replication fork</li><li><b>Primase</b> adds short <b>RNA primers</b> as starting points</li><li><b>DNA polymerase</b> adds complementary nucleotides in the <b>5′→3′</b> direction: continuously on the <b>leading strand</b>, and in short <b>Okazaki fragments</b> on the <b>lagging strand</b></li><li>The primers are <b>replaced with DNA</b></li><li><b>DNA ligase</b> seals the gaps between fragments</li></ol><p>Result: <b>two identical DNA molecules</b>, each with <b>one old and one new strand</b> (<b>semiconservative</b> replication).</p>","u10"],
+[10,"10d","How are primers involved in DNA replication?",
+"<ul><li>DNA polymerase <b>can't start a new strand from scratch</b>. It can only add to an existing 3′ end</li><li><b>Primase</b> makes a short <b>RNA primer</b> that gives DNA polymerase a <b>starting point</b></li><li>The <b>leading strand</b> needs just one primer. The <b>lagging strand</b> needs a new primer for <b>every Okazaki fragment</b></li><li>Later, the primers are <b>removed and replaced with DNA</b>, and ligase seals the gaps</li></ul>","u10"],
+
+[11,"11a","How are RNA and DNA similar? How do they differ?",
+"<p><b>Similar:</b> both are <b>nucleic acids</b> made of <b>nucleotides</b> (sugar + phosphate + base), both use the bases <b>A, G, and C</b>, and both carry <b>genetic information</b> used to make proteins.</p><p><b>Different:</b></p><ul><li><b>Sugar:</b> RNA has <b>ribose</b>; DNA has <b>deoxyribose</b></li><li><b>Strands:</b> RNA is <b>single stranded</b>; DNA is <b>double stranded</b></li><li><b>Bases:</b> RNA has <b>uracil (U)</b> instead of thymine (T)</li><li><b>Location and job:</b> DNA stays in the nucleus as the permanent copy. RNA (mRNA, tRNA, rRNA) is a temporary working copy that can leave the nucleus</li></ul>","u11a"],
+[11,"11b","How is information in DNA passed to a molecule of mRNA?",
+"<p>By <b>transcription</b>, in the <b>nucleus</b>:</p><ul><li><b>RNA polymerase</b> binds to a <b>promoter</b> at the start of a gene and unwinds the DNA</li><li>It uses <b>one DNA strand as a template</b> and builds a <b>complementary mRNA</b> strand (A→U, T→A, G→C, C→G)</li><li>The mRNA is edited (<b>introns removed</b>, cap and tail added) and then <b>leaves the nucleus</b> to go to a ribosome</li></ul>","u11a"],
+[11,"11c","How does the cell interpret the genetic code?",
+"<ul><li>The mRNA is read in <b>codons</b>: groups of <b>3 bases</b></li><li>Each codon codes for <b>one amino acid</b> (64 codons for 20 amino acids, so most amino acids have more than one codon)</li><li><b>AUG</b> is the <b>start codon</b> (methionine); <b>UAA, UAG, and UGA</b> are <b>stop codons</b></li><li>The code is <b>universal</b>: almost all organisms use the same codons. A codon chart or wheel shows which amino acid each codon makes</li></ul>","u11b"],
+[11,"11d","How do ribosomes use mRNA and tRNA to assemble proteins?",
+"<p>By <b>translation</b>, in the <b>cytoplasm</b>:</p><ul><li>The <b>ribosome</b> attaches to the mRNA at the <b>start codon (AUG)</b></li><li>Each <b>tRNA</b> carries a specific <b>amino acid</b> and has an <b>anticodon</b> that pairs with a matching mRNA <b>codon</b></li><li>The ribosome joins the amino acids with <b>peptide bonds</b>, then moves to the next codon as the empty tRNA leaves</li><li>At a <b>stop codon</b> the finished <b>polypeptide</b> is released and folds into a protein</li></ul>","u11b"],
+[11,"11e","How does the “central dogma of biology” explain the relationship between genes and proteins?",
+"<p><b>DNA → RNA → Protein</b></p><ul><li>A <b>gene</b> (DNA) is <b>transcribed</b> into <b>mRNA</b> in the nucleus</li><li>The mRNA is <b>translated</b> into a <b>protein</b> at the ribosome</li><li>The <b>protein</b> produces the <b>trait</b>, so <b>genes are instructions for making proteins</b>. Information flows from DNA to RNA to protein</li></ul>","u11a"]
 ];
+/* Practice-test pool: [unit, card id, question, correct answer, decoy, decoy, decoy] */
 const Q=[
-["Key vocabulary: Trait","A specific characteristic that varies from one individual to another","One of the different forms of a gene","The passing of traits from parents to offspring","An organism’s combination of alleles, like TT or Tt"],
-["Key vocabulary: Gene","A sequence of DNA that codes for a protein and determines a trait","A threadlike structure in the nucleus, made of DNA wrapped around proteins","An allele that is only expressed when an organism inherits two copies of it","The physical characteristics of an organism, such as height or seed color"],
-["Key vocabulary: Allele","One of the different forms of a gene","A long chain of DNA that holds all of an organism’s genes in the nucleus","A specific characteristic, such as height or flower color","Having two identical forms of the same gene"],
-["Key vocabulary: Heredity","The passing of traits from parents to offspring","The physical characteristics an organism shows, such as its height or color","The process of copying DNA before a cell divides","The separation of homologous chromosomes during meiosis I"],
-["Key vocabulary: Chromosomes","Structures in the nucleus made of DNA and protein that carry the genes","Enzymes that unwind and copy DNA during the S phase of the cell cycle","The different forms of a gene inherited from each parent","Proteins called cyclins that regulate the timing of the cell cycle"],
-["Key vocabulary: Homozygous","Having two identical alleles for a gene (TT or tt)","Having two different alleles for a gene, one dominant and one recessive (Tt)","Having only one set of chromosomes, like a gamete","Having only dominant alleles for every gene the organism carries"],
-["Key vocabulary: Heterozygous","Having two different alleles for a gene (Tt)","Having two identical alleles for a gene, either both dominant or both recessive (TT or tt)","Having two complete sets of chromosomes, one inherited from each parent","Having only recessive alleles, so the recessive trait always shows"],
-["Key vocabulary: Dominant","An allele that is expressed whenever it is present","An allele that is expressed only when two copies are present in the organism","An allele that is never expressed in the phenotype","An allele that is found only in gametes, not in body cells"],
-["Key vocabulary: Recessive","An allele that is expressed only when two copies are present","An allele that is expressed whenever it is present","An allele that masks the effect of other alleles","An allele found only in body cells"],
-["Key vocabulary: Genotype","An organism’s combination of alleles, such as TT, Tt, or tt","The physical characteristics of an organism that you can observe, such as being tall","A specific characteristic that varies between individuals, like eye color","One complete set of chromosomes in a cell"],
-["Key vocabulary: Phenotype","The physical characteristics of an organism that result from its genotype","An organism’s combination of alleles, written as letters such as TT, Tt, or tt","One of the different forms of a gene","The passing of traits from parents to offspring"],
-["Gregor Mendel’s experiments - what are the laws of inheritance that he discovered?","Dominance, segregation, and independent assortment","Natural selection, mutation, and adaptation over many generations","Replication, transcription, and translation of DNA into proteins","Mitosis, meiosis, and fertilization in sexually reproducing organisms"],
-["What are genotypes? How does genotype affect phenotype?","An organism’s combination of alleles; it determines the traits the organism shows (its phenotype)","An organism’s physical appearance; it decides which alleles the organism inherits","An organism’s number of chromosomes; it has no effect on phenotype","A single allele; only recessive genotypes are able to affect the phenotype"],
-["How do dominant and recessive alleles affect phenotype?","A dominant allele shows with one copy; a recessive allele needs two copies to show","A recessive allele shows with just one copy, while a dominant allele shows only when two copies are present","Both alleles always blend together equally, so every offspring shows an in-between phenotype","Only recessive alleles affect phenotype"],
-["How can Punnett squares be used to predict the potential genotypes of offspring?","They show every possible combination of the parents’ alleles and the probability of each","They show the exact genotype every offspring will have, with no chance or probability involved","They show the order of genes along a chromosome","They show which parent each offspring will look like most, based only on dominant traits"],
-["As the number of genes that differ between parents increases, how does that affect the variability of the offspring?","It increases, because many more combinations of alleles are possible","It decreases, because the extra genes cancel each other out and fewer allele combinations are possible","It stays exactly the same no matter how many genes differ between the two parents","The offspring all become identical to one parent"],
-["What is meiosis?","Cell division that produces four genetically different haploid gametes","Cell division that produces two identical diploid body cells","The copying of DNA before a cell divides","The fusion of a sperm and an egg"],
-["What are “homologous pairs” of chromosomes?","Two chromosomes, one from each parent, that carry the same genes in the same order","Two identical sister chromatids joined together at a centromere after the DNA is copied","Two chromosomes that both come from the same parent","Two chromosomes that carry completely different genes"],
-["What happens during each phase of meiosis?","Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids, giving four haploid cells","Meiosis I separates sister chromatids; meiosis II separates homologous chromosomes, giving two identical diploid cells","Meiosis I copies the DNA; meiosis II fuses the gametes together","Both divisions separate sister chromatids, giving four identical diploid cells"],
-["Why are gametes necessary for sexual reproduction?","They are haploid, so fertilization restores the diploid number","They are diploid, so offspring get double the parents’ chromosome number and grow larger","They make offspring identical to one parent","They pass on the parent’s DNA without forming any new combinations"],
-["What does diploid and haploid mean?","Diploid cells have two sets of chromosomes; haploid cells have one set","Diploid cells are gametes; haploid cells are body cells","Diploid cells have one set of chromosomes; haploid cells have two sets","Diploid cells have two chromosomes; haploid cells have one"],
-["What happens during “crossing over”, how does crossing over affect the genetic variability of gametes?","Homologous chromosomes exchange sections of DNA, which increases variability","Sister chromatids separate, which decreases variability","Chromosomes are copied exactly, which makes every gamete genetically identical to the parent cell","Homologous chromosomes fuse together, which removes variability"],
-["Contrast meiosis and mitosis","Mitosis makes 2 identical diploid cells; meiosis makes 4 different haploid cells","Mitosis makes 4 genetically different haploid cells; meiosis makes 2 genetically identical diploid cells","Both make 4 identical haploid cells","Mitosis makes gametes for reproduction; meiosis makes body cells for growth and repair"],
-["Why do cells need to divide?","To grow and repair, and because large cells can’t exchange materials efficiently","Because cells run out of DNA as they get older and must replace it by splitting in two","To make each cell as large as possible so it can store more nutrients and water inside","Only to produce gametes, because body cells never need to be replaced or repaired"],
-["What is the cell cycle -> what are the major phases and what happens during each phase?","G1: cell grows; S: DNA is copied; G2: prepares to divide; M: mitosis and cytokinesis","G1: DNA is copied; S: the cell grows; G2: mitosis; M: the cell rests","G1: cytokinesis; S: mitosis; G2: DNA is copied; M: the cell grows","G1 and G2: chromosomes separate; S: the cell splits; M: DNA is copied"],
-["What are the observable characteristics of a cell during each phase of mitosis?","Prophase: chromosomes visible; metaphase: lined up in the middle; anaphase: moving apart; telophase: two nuclei form","Prophase: two nuclei form; metaphase: chromosomes moving apart; anaphase: lined up in the middle; telophase: chromosomes first become visible","Prophase: lined up in the middle; metaphase: chromosomes visible; anaphase: two nuclei form; telophase: moving apart","Chromosomes are never visible during mitosis; only the cell membrane changes"],
-["What happens during each phase of mitosis?","Prophase: chromosomes condense; metaphase: they line up; anaphase: sister chromatids separate; telophase: nuclei re-form","Prophase: sister chromatids separate; metaphase: nuclear envelopes re-form; anaphase: chromosomes condense; telophase: chromosomes line up","Prophase: DNA is copied; metaphase: the cell grows; anaphase: the cell rests; telophase: the cell splits","Prophase: homologs cross over; metaphase: tetrads line up; anaphase: homologs separate; telophase: four haploid cells"],
-["How specifically is the cell cycle regulated?","By regulatory proteins: cyclins plus internal and external regulators at checkpoints","Only by the size of the nucleus, which signals the cell to divide once it reaches a certain size","By DNA polymerase and helicase","It isn’t regulated at all; cells simply divide at random whenever they have enough food"],
-["What happens if those regulatory mechanisms fail?","Cells divide uncontrollably, which can form tumors and lead to cancer","Cells stop dividing forever and the tissue slowly dies","Cells become haploid","Cells turn into gametes and leave the body"],
-["What are proto-oncogenes and tumor suppressor genes?","Proto-oncogenes promote cell division; tumor suppressor genes slow or stop it","Proto-oncogenes slow or stop cell division; tumor suppressor genes promote cell division and growth","Both are genes that always cause cancer in normal cells","Both are enzymes that copy DNA during the S phase"],
-["How are cancer cells different from non-cancerous cells?","They ignore signals to stop dividing, so they divide uncontrollably","They divide much more slowly than normal cells because their damaged DNA must be repaired first","They contain no DNA, so they cannot follow instructions from the nucleus","They stop dividing whenever they touch other cells, just like normal cells do"],
-["What is the function of the p53 gene and what happens if it has a mutation?","It stops the cell cycle when DNA is damaged; if mutated, damaged cells keep dividing","It speeds up cell division; if mutated, cells stop dividing completely and the tissue can no longer grow","It copies DNA; if mutated, DNA can no longer be replicated","It unwinds DNA; if mutated, cells become haploid"],
-["What are the components (nucleotides and backbone) of the DNA molecule?","Nucleotides of deoxyribose, a phosphate, and a base; a backbone of alternating sugar and phosphate","Nucleotides made of amino acids; a backbone of nitrogenous bases","Nucleotides of ribose and uracil; a backbone of hydrogen bonds","Nucleotides of phosphate only; a backbone of proteins"],
-["Who were the scientists who discovered the double helix structure of DNA?","James Watson and Francis Crick, using Rosalind Franklin’s X-ray image","Gregor Mendel and Charles Darwin, using pea plants and observations from the Galápagos Islands","Erwin Chargaff and Robert Hooke, using a microscope to look at cork cells","Frederick Griffith and Oswald Avery, using bacteria and experiments on mice"],
-["What is Chargaff’s rule? What nucleotides pair? Why was it significant for the discovery of the double helix?","A = T and G = C, so A pairs with T and G with C; this showed how the strands fit","A = G and T = C, so A pairs with G and T with C; this showed that DNA has only one strand","A = C and G = T, so A pairs with C and G with T; this proved that DNA is made of protein","A = U and G = C; this showed DNA contains uracil"],
-["Why is it necessary for DNA to be double stranded instead of just a single strand like RNA?","Each strand is a template to copy and repair the other, and it keeps DNA stable","So DNA can leave the nucleus, travel to the ribosomes, and make proteins directly","So DNA can contain the base uracil","So DNA can be built from amino acids instead of nucleotides"],
-["What are the 5′ and 3′ ends of the strand?","The 5′ end has a phosphate group; the 3′ end has a hydroxyl (–OH) group","The 5′ end has a hydroxyl (–OH) group; the 3′ end has a phosphate group","The two strands of the helix: only the 5′ strand is copied","They are the two bases in a pair: 5′ is adenine and 3′ is thymine"],
-["What is the role/function of DNA polymerase?","It adds complementary nucleotides to build the new strand and proofreads it","It unwinds the double helix by breaking the hydrogen bonds that hold the two strands together","It breaks down old DNA","It separates the chromosomes and pulls them to opposite ends of the cell during anaphase"],
-["What is the role/function of helicase?","It unwinds the DNA by breaking the hydrogen bonds between base pairs","It adds complementary nucleotides to the growing strand and checks them for mistakes","It proofreads the new strand and removes any nucleotides that were added wrong","It joins sister chromatids together at the centromere before mitosis"],
-["How does DNA replication work? What are the steps?","Helicase unwinds the DNA, primers attach, DNA polymerase adds nucleotides, and two identical molecules form","DNA polymerase unwinds the DNA, helicase adds nucleotides, and one new DNA molecule forms","The DNA is copied into RNA, and the RNA becomes the new DNA molecule","The whole molecule is copied at once without unwinding, giving one new molecule made of two brand-new strands"],
-["How are primers involved in DNA replication?","Short RNA pieces that give DNA polymerase a starting point","Enzymes that unwind the double helix so both strands can be used as templates for copying","They check the new strand for errors and remove mistakes","They join the two original strands back together"]
+[1,"1a","Which of these is a characteristic shared by ALL living things?","They are made of one or more cells","They can move from place to place","They make food using sunlight","They are made of many cells"],
+[1,"1a","Keeping a stable internal environment, like a steady body temperature, is called:","Homeostasis","Metabolism","Evolution","Photosynthesis"],
+[1,"1b","What is the scientific method?","An organized process of asking questions, testing hypotheses, and drawing conclusions from data","A list of proven facts about nature that scientists are no longer allowed to question or change","Explaining nature by choosing whichever idea most scientists already happen to agree with","Collecting as many observations as possible without ever testing ideas through experiments"],
+[1,"1b","A testable, possible explanation for an observation is called a:","Hypothesis","Conclusion","Control group","Dependent variable"],
+[1,"1b","In a controlled experiment, the variable the scientist deliberately changes is the:","Independent variable","Dependent variable","Controlled variable","Responding variable"],
+[1,"1c","How do matter and energy move between autotrophs and heterotrophs?","Matter cycles and is reused, but energy flows one way and is lost as heat","Energy cycles and is reused, but matter flows one way and is lost as heat","Both matter and energy cycle forever, so neither one is ever lost","Both flow one way, from heterotrophs to autotrophs, and are used up"],
+[1,"1c","Autotrophs reuse the CO₂ and H₂O released by heterotrophs to:","Make glucose and oxygen by photosynthesis","Make carbon dioxide by cellular respiration","Break glucose down into ATP by fermentation","Release nitrogen gas back into the atmosphere"],
+[1,"1d","Why is nitrogen an essential nutrient for living organisms?","It's needed to build proteins (amino acids) and nucleic acids like DNA","It's needed to build carbohydrates like glucose and starch for energy","It is the main gas cells use to release energy during respiration","It forms the sugar-phosphate backbone that holds DNA strands together"],
+[1,"1d","Which group has a hard time getting enough nitrogen, and why?","Autotrophs, because they can't use N₂ gas and rely on bacteria to fix it","Heterotrophs, because they can't use N₂ gas and have to fix it themselves","Autotrophs, because nitrogen is only found in the bodies of animals","Heterotrophs, because their cells destroy the nitrogen in their food"],
+[1,"1d","Which group has excess nitrogen and must eliminate it as waste (like urea)?","Heterotrophs, because the protein they eat has more nitrogen than they need","Autotrophs, because they absorb more nitrates from the soil than they can use","Autotrophs, because photosynthesis gives off nitrogen as a waste product","Heterotrophs, because they absorb nitrogen gas from every breath of air"],
+
+[2,"2a","Water molecules stick to each other because of hydrogen bonds. This property is called:","Cohesion","Adhesion","Specific heat","Diffusion"],
+[2,"2a","Why does water have so many unusual properties?","It is polar, so its molecules form hydrogen bonds","It is nonpolar, so it mixes easily with oils","It is an ionic compound with strong charges","It has more hydrogen atoms than any other molecule does"],
+[2,"2a","Which of these is NOT a property of water?","Ice is denser than liquid water, so it sinks","It has a high specific heat and resists temperature change","It dissolves many substances (universal solvent)","It sticks to other surfaces through adhesion"],
+[2,"2b","Which biomolecule is the cell's main source of quick energy?","Carbohydrates","Lipids","Proteins","Nucleic acids"],
+[2,"2b","Which biomolecule stores long-term energy and makes up cell membranes?","Lipids","Carbohydrates","Proteins","Nucleic acids"],
+[2,"2b","Enzymes, antibodies, and muscle fibers are all made of which biomolecule?","Proteins","Lipids","Carbohydrates","Nucleic acids"],
+[2,"2b","Which biomolecule stores and transmits genetic information?","Nucleic acids","Proteins","Lipids","Carbohydrates"],
+[2,"2b","Which pair correctly matches biomolecules to their building blocks (monomers)?","Proteins: amino acids; carbohydrates: monosaccharides","Proteins: nucleotides; carbohydrates: fatty acids","Proteins: monosaccharides; carbohydrates: amino acids","Proteins: fatty acids; carbohydrates: nucleotides"],
+[2,"2c","What is an enzyme?","A protein that speeds up chemical reactions by lowering activation energy","A carbohydrate that stores energy and gets used up in the chemical reactions","A lipid that slows down chemical reactions by raising activation energy","A nucleic acid that carries instructions from the nucleus to a ribosome"],
+[2,"2c","Why can high heat or the wrong pH stop an enzyme from working?","It changes the enzyme's shape, so the substrate no longer fits the active site","It uses up the enzyme, since enzymes are destroyed by the reactions they speed up","It adds extra substrate, which overloads the active site and blocks the reaction","It turns the enzyme into a lipid, which can't bind to any substrate molecules"],
+[2,"2d","What does the pH scale measure, and what does the “H” stand for?","The concentration of hydrogen ions (H⁺); H stands for hydrogen","The concentration of helium ions (He⁺); H stands for helium","The amount of heat held in a solution; H stands for heat","The concentration of hydroxide ions (OH⁻); H stands for hydroxide"],
+[2,"2d","A solution with a pH of 3 is:","Acidic, with a high concentration of H⁺ ions","Basic, with a high concentration of H⁺ ions","Neutral, with equal amounts of H⁺ and OH⁻","Basic, with a low concentration of H⁺ ions"],
+[2,"2e","In salt water, the salt is the ___ and the water is the ___.","solute; solvent","solvent; solute","solution; solute","solvent; solution"],
+[2,"2e","A cell placed in a hypertonic solution will:","Lose water and shrink, because there's more solute outside the cell","Gain water and swell up, because there's more solute outside the cell","Gain water and swell, because there's less solute outside the cell","Stay the same size, because water moves in and out at equal rates"],
+[2,"2e","A red blood cell swells up and bursts. What kind of solution was it in?","Hypotonic","Hypertonic","Isotonic","Saturated"],
+[2,"2e","What happens to a cell in an isotonic solution?","Nothing: concentrations are equal, so there's no net water movement","It shrinks, because the higher solute outside pulls water out of it","It swells, because the lower solute outside pushes water into it","It bursts, because solutes keep flowing in until the pressure builds"],
+
+[3,"3a","Which of these is one of the 3 principles of cell theory?","New cells are produced from existing cells","All cells contain a nucleus and organelles","Cells can arise from nonliving matter","Only animals and plants are made of cells"],
+[3,"3a","Which statement is NOT part of the cell theory?","All cells have a cell wall for support","All living things are made of cells","Cells are the basic units of structure and function","New cells are produced from existing cells"],
+[3,"3b","What is the main difference between prokaryotic and eukaryotic cells?","Prokaryotes lack a nucleus and membrane-bound organelles; eukaryotes have them","Eukaryotes lack a nucleus and membrane-bound organelles; prokaryotes have them","Prokaryotes have no DNA or ribosomes, while eukaryotic cells contain both","Prokaryotes are always multicellular, while eukaryotes are always single-celled"],
+[3,"3b","Which organisms are made of prokaryotic cells?","Bacteria","Plants","Fungi","Animals"],
+[3,"3c-1","Which structure controls what enters and leaves the cell?","Cell membrane","Cell wall","Cytoskeleton","Golgi apparatus"],
+[3,"3c-2","Which structure gives rigid support to plant cells but is missing in animal cells?","Cell wall","Cell membrane","Cytoskeleton","Nucleus"],
+[3,"3c-3","Which organelle contains the cell's DNA and controls the cell's activities?","Nucleus","Ribosome","Golgi apparatus","Cytoplasm"],
+[3,"3c-4","Where are proteins assembled in the cell?","Ribosomes","Golgi apparatus","Nucleus","Cytoskeleton"],
+[3,"3c-5","Which organelle is a membrane network where proteins (rough) and lipids (smooth) are made?","Endoplasmic reticulum","Golgi apparatus","Cytoskeleton","Cell membrane"],
+[3,"3c-6","Which organelle modifies, sorts, and packages proteins to be stored or shipped out of the cell?","Golgi apparatus","Endoplasmic reticulum","Ribosome","Nucleus"],
+[3,"3c-7","Which network of protein filaments gives the cell its shape and helps it move?","Cytoskeleton","Cytoplasm","Cell wall","Endoplasmic reticulum"],
+[3,"3c-8","What is the jelly-like fluid inside the cell membrane that holds the organelles?","Cytoplasm","Cytoskeleton","Nucleus","Cell wall"],
+[3,"3d","What is the basic structure of the cell membrane?","A phospholipid bilayer with proteins embedded in it","A single layer of protein with lipids on each side","A rigid layer of cellulose fibers and carbohydrates","A double layer of DNA wrapped around protein cores"],
+[3,"3d","Why is the cell membrane described as a “fluid mosaic”?","Its molecules can move sideways, and it's made of many different molecules","It's made entirely of water, so it can never hold its shape for very long","It's a rigid, unchanging pattern of identical lipids locked in place","It only lets fluids pass through it and blocks every solid molecule"],
+[3,"3d","In the phospholipid bilayer, which way do the parts of each phospholipid face?","Hydrophilic heads face the water; hydrophobic tails point inward","Hydrophobic heads face the water; hydrophilic tails point inward","Hydrophilic tails face the water; hydrophobic heads point inward","All heads face the cell's inside; all tails face the outside"],
+
+[4,"4a","What are the inputs and outputs of photosynthesis?","In: CO₂, water, and light → Out: glucose and oxygen","In: glucose and oxygen → Out: CO₂, water, and ATP","In: oxygen, water, and light → Out: glucose and CO₂","In: CO₂, glucose, and light → Out: water and oxygen"],
+[4,"4a","Which equation shows photosynthesis?","6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP","6O₂ + 6H₂O + light → C₆H₁₂O₆ + 6CO₂","C₆H₁₂O₆ + light → 6CO₂ + 6H₂O + O₂"],
+[4,"4b","What do plants do with the sugars they make in photosynthesis?","Use them for cellular respiration, build cellulose, and store extra as starch","Release all of them into the soil to feed the bacteria living near the roots","Turn all of them back into CO₂ and water during the light reactions","Store them only as fat, because plant cells can't use glucose for energy"],
+[4,"4b","Do plants carry out cellular respiration?","Yes, they break down their own glucose to make ATP","No, photosynthesis gives them all the ATP they need","No, only animals and fungi carry out cellular respiration","Only in their roots, which can't do photosynthesis"],
+[4,"4c","What is the flow of energy in photosynthesis?","Light energy → chemical energy in ATP/NADPH → chemical energy in glucose","Chemical energy in glucose → light energy → heat energy stored in the leaf","Heat energy → light energy → chemical energy stored in oxygen gas","Light energy → chemical energy in glucose → light given off at night"],
+[4,"4c","After the sun goes down, where is the energy a plant captured from sunlight stored?","In the chemical bonds of glucose and starch","In the chlorophyll molecules, as trapped light energy","In the oxygen gas released by the leaves","In the water molecules held in the leaf"],
+[4,"4d","What is the role of chlorophyll in photosynthesis?","It absorbs light energy to power the light-dependent reactions","It stores all the glucose made in the light-independent reactions","It absorbs carbon dioxide from the air through the stomata","It releases oxygen by breaking down glucose in the stroma"],
+[4,"4d","Why do most plants look green?","Chlorophyll reflects green light and absorbs mostly red and blue","Chlorophyll absorbs green light and reflects red and blue light","Chloroplasts are filled with green glucose made from sunlight","Plant cell walls are built from green-colored cellulose fibers"],
+[4,"4e","What happens in the light-dependent reactions?","In the thylakoids, light splits water, releasing O₂ and making ATP and NADPH","In the stroma, ATP and NADPH are used to turn carbon dioxide gas into glucose","In the mitochondria, glucose is broken down into carbon dioxide and water","In the thylakoids, CO₂ is split apart to release oxygen and make glucose"],
+[4,"4e","What happens in the light-independent reactions (Calvin cycle)?","In the stroma, ATP and NADPH are used to build glucose from CO₂","In the thylakoids, light energy is used to split water and release O₂","In the stroma, glucose is broken down to release CO₂ and make ATP","In the cytoplasm, pyruvate is turned into lactic acid without oxygen"],
+
+[5,"5a","What is ATP?","The cell's main energy carrier: adenine, ribose, and 3 phosphates","The cell's main genetic molecule: deoxyribose, a base, and 1 phosphate","A six-carbon sugar that plants store as starch in their leaves and roots","An enzyme that breaks down glucose molecules inside the mitochondria"],
+[5,"5a","How does a cell release energy from ATP, and how is ATP regenerated?","It breaks off a phosphate (ATP → ADP); energy from respiration adds it back","It adds a phosphate (ADP → ATP); photosynthesis in animal cells removes it","It breaks apart the adenine; new ATP must come directly from food each day","It turns ATP into glucose; the glucose is then rebuilt into ATP by DNA"],
+[5,"5b","What is the flow of energy in cellular respiration?","Chemical energy in glucose → electron carriers (NADH) → chemical energy in ATP","Light energy in sunlight → chlorophyll → chemical energy stored in glucose","Chemical energy in ATP → electron carriers (NADH) → chemical energy stored in glucose","Heat energy from the body → oxygen gas → chemical energy stored in CO₂"],
+[5,"5b","In what form does energy enter a cell for cellular respiration?","As chemical energy in food molecules like glucose","As light energy absorbed directly by the mitochondria","As heat energy absorbed from the surroundings","As ATP molecules taken straight from food"],
+[5,"5c","When do human cells use fermentation instead of aerobic respiration?","When oxygen is short, like in muscles during intense exercise","When oxygen is plentiful, like in muscles while the body rests","When glucose runs out completely, like during a night of sleep","Only in the stomach, where food is broken down and absorbed"],
+[5,"5c","What are the inputs and outputs of aerobic respiration?","Glucose + O₂ → CO₂ + H₂O + about 36 ATP","CO₂ + H₂O + light → glucose + O₂","Glucose → lactic acid + 2 ATP","Glucose + CO₂ → O₂ + H₂O + about 36 ATP"],
+[5,"5c","What are the inputs and outputs of lactic acid fermentation in human muscle?","Glucose → lactic acid + 2 ATP, with no oxygen needed","Glucose + O₂ → CO₂ + H₂O + about 36 ATP, using oxygen","Lactic acid + O₂ → glucose + 2 ATP, using oxygen","Glucose → alcohol + CO₂ + 2 ATP, using oxygen"],
+[5,"5d","What are the 3 stages of aerobic respiration, in order?","Glycolysis → Krebs cycle → electron transport chain","Krebs cycle → glycolysis → electron transport chain","Light reactions → Calvin cycle → glycolysis","Glycolysis → fermentation → Krebs cycle"],
+[5,"5d","Which stage of aerobic respiration makes the most ATP, and where?","Electron transport chain, in the inner mitochondrial membrane","Glycolysis, in the fluid cytoplasm just outside the mitochondria","Krebs cycle, in the outer membrane of the chloroplast","Fermentation, in the matrix of the mitochondria"],
+[5,"5d","What happens during glycolysis?","In the cytoplasm, glucose is split into 2 pyruvate, for a net 2 ATP","In the mitochondria, pyruvate is broken down into CO₂, making NADH","In the cytoplasm, oxygen accepts electrons to form water and ATP","In the chloroplast, light energy is used to split glucose into ATP"],
+
+[6,"6a","Where does carbohydrate digestion begin, and what are carbs broken down into?","In the mouth (amylase in saliva); into simple sugars like glucose","In the stomach (pepsin in the gastric juice); into small amino acids","In the large intestine (bile); into fatty acids and glycerol","In the liver (insulin); into glycogen for storage in muscle"],
+[6,"6a","Proteins are digested into ___, which the body uses to ___.","amino acids; build its own proteins","simple sugars; make quick energy","fatty acids; build cell membranes","nucleotides; build new DNA strands"],
+[6,"6a","How are lipids (fats) digested?","Bile emulsifies them and lipase breaks them into fatty acids and glycerol","Amylase in saliva breaks them into glucose molecules while still in the mouth","Pepsin in the stomach breaks them into amino acids and glycerol molecules","They are absorbed whole into the blood without being broken down at all"],
+[6,"6b","How does the body deal with a food (energy) surplus?","It stores extra glucose as glycogen, then converts the rest to fat","It gets rid of all extra glucose in the urine at the end of each day","It burns the extra glucose right away as heat and stores none of it","It turns extra glucose into protein, which is then stored in the bones"],
+[6,"6b","During an energy deficit (not enough food), what does the body break down first?","Stored glycogen, then fat, and finally protein (muscle)","Protein (muscle) first, then glycogen, and finally fat","Fat first, then protein (muscle), and finally glycogen","Bone first, then stored fat, and finally glycogen"],
+[6,"6c","When blood sugar rises after a meal, the pancreas releases:","Insulin, which helps cells take in glucose and lowers blood sugar","Glucagon, which helps cells take in glucose and lowers blood sugar","Insulin, which makes the liver release glucose and raises blood sugar","Adrenaline, which makes the stomach absorb glucose more slowly"],
+[6,"6c","When blood sugar drops too low, what happens?","The pancreas releases glucagon, so the liver turns glycogen into glucose","The pancreas releases insulin, so the liver turns glucose into glycogen","The liver releases insulin, so muscle cells release their stored fat","The stomach releases glucagon, so the intestines absorb more food"],
+[6,"6c","Which two organs play the biggest role in regulating blood sugar?","The pancreas and the liver","The heart and the lungs","The kidneys and the bladder","The stomach and the brain"],
+
+[7,"7a","What is the eukaryotic cell cycle?","The series of events a cell goes through as it grows and divides","The process a cell uses to break down glucose and make ATP","The series of steps in which DNA is copied into a strand of mRNA","The path food takes as it moves through the digestive system"],
+[7,"7a","What are the phases of the cell cycle, in order?","G₁ → S → G₂ → M phase (mitosis + cytokinesis)","M phase → S → G₁ → G₂ (DNA is copied last)","S → G₁ → M phase → G₂ (growth happens last)","G₁ → G₂ → M phase → S (DNA copied after division)"],
+[7,"7b","What happens during interphase?","The cell grows, copies its DNA (S phase), and prepares to divide","The chromosomes line up and are pulled to opposite ends of the cell","The cytoplasm pinches in two to form two separate daughter cells","The nuclear envelope breaks down and spindle fibers attach to DNA"],
+[7,"7b","During which phase of mitosis are sister chromatids pulled to opposite poles?","Anaphase","Prophase","Metaphase","Telophase"],
+[7,"7b","During which phase of mitosis do the chromosomes line up across the middle of the cell?","Metaphase","Prophase","Anaphase","Telophase"],
+[7,"7b","What is the result of mitosis and cytokinesis?","Two daughter cells with identical copies of the parent cell's DNA","Four new daughter cells, each with only half of the parent cell's DNA","Two daughter cells, each with half of the parent cell's DNA","One large cell with twice as much DNA as the parent cell"],
+[7,"7c","What do proto-oncogenes normally do?","Promote cell division, like a gas pedal","Stop cell division, like a brake pedal","Copy the DNA during S phase","Break down old or damaged cells"],
+[7,"7c","What do tumor suppressor genes (like p53) normally do?","Slow or stop division, and trigger repair or cell death if DNA is damaged","Speed up cell division whenever the cell receives a signal to grow and divide","Copy the DNA during S phase so each new cell gets an identical copy","Help cancer cells spread through the blood to other parts of the body"],
+[7,"7c","How can mutations in these genes lead to cancer?","A mutated proto-oncogene gets stuck “on” and a broken tumor suppressor can't stop division","A mutated proto-oncogene gets stuck “off” and a broken tumor suppressor speeds up DNA repair","The mutations make the cell divide more and more slowly until it stops growing and dies","The mutations only change a cell's size and color, never how often the cell divides"],
+
+[8,"8a","What is a gene?","A segment of DNA that codes for a protein, and so a trait","A different version of a trait, such as tall or short","A long, coiled molecule of DNA and protein in the nucleus","The physical appearance of an organism for one trait"],
+[8,"8a","Different versions of the same gene (like purple vs. white flower color) are called:","Alleles","Chromosomes","Gametes","Codons"],
+[8,"8a","What is a chromosome?","A long, coiled DNA molecule (with proteins) that carries many genes","A single short segment of DNA that codes for just one protein","A different form of a gene that produces a different version of a trait","A structure in the cytoplasm where amino acids are linked into proteins"],
+[8,"8b","How does genotype affect phenotype?","The alleles an organism has (genotype) determine the traits it shows (phenotype)","The traits an organism shows (phenotype) determine which alleles it inherits (genotype)","They aren't related at all, because an organism's traits come only from its environment","Genotype only affects phenotype when an organism has two recessive alleles for a trait"],
+[8,"8b","A pea plant with genotype Tt (T = tall, t = short) will have what phenotype?","Tall, because the dominant allele masks the recessive one","Short, because the recessive allele masks the dominant one","Medium height, because the two alleles blend together","Tall or short, chosen at random each growing season"],
+[8,"8c","An organism with two different alleles for a trait (Tt) is:","Heterozygous","Homozygous dominant","Homozygous recessive","Purebred"],
+[8,"8c","An organism with two identical alleles for a trait (TT or tt) is:","Homozygous","Heterozygous","Hybrid","Codominant"],
+[8,"8c","What is the difference between a dominant and a recessive allele?","A dominant allele shows whenever present; a recessive one shows only with two copies","A recessive allele shows whenever present; a dominant one shows only with two copies","A dominant allele is always more common in a population than a recessive allele","A dominant allele is always the healthy trait, while a recessive one causes disease"],
+[8,"8d","What is a Punnett square used for?","Predicting the possible allele combinations of offspring and their probabilities","Counting the exact number of offspring two parents will have in their lifetime","Showing the order of genes along a chromosome and the exact distances between them","Proving which parent an offspring inherited each one of its alleles from"],
+[8,"8d","In a cross of Tt × Tt, what fraction of the offspring is expected to be short (tt)?","1/4","1/2","3/4","0"],
+[8,"8d","In a cross of Tt × tt, what are the expected genotypes of the offspring?","1/2 Tt and 1/2 tt","All Tt","3/4 Tt and 1/4 tt","1/4 TT, 1/2 Tt, and 1/4 tt"],
+[8,"8e","Using x = 1/zʷ, what happens as more genes differ between the parents (w gets bigger)?","Offspring become more variable, and fewer of them look like either parent","Offspring become less variable, and more of them look like either parent","The number of genes that differ has no effect on how varied the offspring are","Every offspring ends up looking exactly like one parent or the other parent"],
+[8,"8e","Using x = 1/4ʷ, if the parents differ in 2 genes, what fraction of offspring would look like one parent?","1/16","1/8","1/4","1/2"],
+
+[9,"9a","What are the three parts of a DNA nucleotide?","A deoxyribose sugar, a phosphate group, and a nitrogen base","A ribose sugar, a phosphate group, and an amino acid","A deoxyribose sugar, a long fatty acid, and a nitrogen base","A glucose sugar, a phosphate group, and a hydrogen bond"],
+[9,"9a","What makes up the backbone of each DNA strand?","Alternating sugar and phosphate groups","Paired nitrogen bases held by hydrogen bonds","A chain of amino acids joined by peptide bonds","Alternating adenine and thymine bases"],
+[9,"9b","Who are credited with discovering the double-helix structure of DNA?","Watson and Crick, using Rosalind Franklin's X-ray image","Mendel and Darwin, using pea plants and finch beaks","Chargaff and Griffith, using bacteria and mice","Hershey and Chase, using the viruses that infect bacteria"],
+[9,"9c","What is Chargaff's rule?","In DNA, the amount of A equals T, and the amount of G equals C","In DNA, the amount of A equals G, and the amount of T equals C","In DNA, all four bases are always found in exactly equal amounts","In RNA, uracil replaces thymine and pairs with cytosine instead"],
+[9,"9c","Which nucleotides pair together in DNA?","A with T, and G with C","A with G, and T with C","A with C, and G with T","A with U, and G with T"],
+[9,"9c","Why was Chargaff's rule significant for the discovery of the double helix?","It showed the bases come in matching pairs, helping Watson and Crick work out base pairing","It proved DNA is single stranded, which Watson and Crick then used to build their model","It showed DNA is made of protein, which led scientists to discover the double helix shape","It showed that genes are on chromosomes, which explained how traits are passed down"],
+[9,"9d","Why is it important that DNA is double stranded instead of single stranded like RNA?","Each strand is a template to copy or repair the other, and it protects the code","A second strand is needed so DNA can leave the nucleus and travel to a ribosome","Two strands let DNA store twice as many different genes as a single RNA strand","The second strand is only a spare, used if the first strand is lost for good"],
+[9,"9e","What are the 5′ and 3′ ends of a DNA strand?","The 5′ end has a phosphate on carbon 5; the 3′ end has an –OH on carbon 3","The 5′ end has five bases in a row; the 3′ end has three bases in a row","The 5′ end stays inside the nucleus; the 3′ end sticks out into the cytoplasm","The 5′ end is made of RNA nucleotides; the 3′ end is made of DNA nucleotides"],
+[9,"9e","The two strands of DNA run in opposite directions (5′→3′ and 3′→5′). This is called:","Antiparallel","Complementary","Semiconservative","Codominant"],
+
+[10,"10a","What is the role of DNA polymerase?","It adds complementary nucleotides to build the new strand, and proofreads","It unwinds and unzips the DNA by breaking the hydrogen bonds between bases","It makes short RNA primers that give DNA replication a place to start","It joins the Okazaki fragments together by sealing gaps in the backbone"],
+[10,"10b","What is the role of helicase?","It unwinds and unzips the double helix by breaking hydrogen bonds","It adds complementary nucleotides to the newly forming strand of DNA","It joins the Okazaki fragments on the lagging strand together","It lays down short RNA primers where replication begins"],
+[10,"10c","What is the correct order of the steps of DNA replication?","Helicase unzips → primase adds primers → DNA polymerase adds bases → ligase seals","DNA polymerase adds bases → helicase unzips → ligase seals → primase adds primers","Primase adds primers → ligase seals → helicase unzips → DNA polymerase adds bases","Ligase seals → DNA polymerase adds bases → primase adds primers → helicase unzips"],
+[10,"10c","DNA replication is called semiconservative because:","Each new DNA molecule has one original strand and one new strand","Each new DNA molecule has two new strands and no original strand","Only half of the original DNA molecule gets copied during replication","The original DNA molecule is broken down and rebuilt from scratch"],
+[10,"10c","Why is the lagging strand made in short pieces (Okazaki fragments)?","DNA polymerase only builds 5′→3′, so on that strand it works away from the fork","Helicase can only unzip short sections of DNA at a time on that side of the fork","The lagging strand is made of RNA, which is not able to form long, stable chains","DNA ligase cuts the lagging strand into short pieces after it is fully built"],
+[10,"10d","How are primers involved in DNA replication?","Primase makes short RNA primers that give DNA polymerase a starting point","Helicase makes short DNA primers that unzip the double helix at the fork","Ligase makes short RNA primers that seal the gaps between the fragments","DNA polymerase makes long protein primers that hold the two strands apart"],
+[10,"10d","Which strand needs many primers during replication?","The lagging strand, one for each Okazaki fragment","The leading strand, one for each Okazaki fragment","Neither strand, since DNA polymerase starts on its own","Both strands equally, one for every base pair"],
+
+[11,"11a","How are DNA and RNA similar?","Both are nucleic acids made of nucleotides that carry genetic information","Both are double stranded and use the sugar deoxyribose in their backbones","Both contain the base uracil and are found only inside the nucleus","Both are proteins made of amino acids that speed up chemical reactions"],
+[11,"11a","Which is a difference between RNA and DNA?","RNA has ribose and uracil and is single stranded; DNA has deoxyribose and thymine","RNA has deoxyribose and thymine and is double stranded; DNA has ribose and uracil","RNA is found only inside the nucleus, while DNA is found only in the cytoplasm","RNA is made of chains of amino acids, while DNA is made of chains of nucleotides"],
+[11,"11b","How is the information in DNA passed to a molecule of mRNA?","Transcription: RNA polymerase copies a gene into a complementary mRNA strand","Translation: ribosomes copy a gene into a complementary mRNA strand","Replication: DNA polymerase copies a gene into a second DNA strand","Transcription: tRNA brings amino acids over to the gene to build the new mRNA"],
+[11,"11b","A DNA template strand reads TAC GGA. What mRNA is transcribed from it?","AUG CCU","ATG CCT","UAC GGA","AUG GGU"],
+[11,"11b","Where does transcription take place in a eukaryotic cell?","In the nucleus","At the ribosome","In the cytoplasm","At the cell membrane"],
+[11,"11c","How does the cell read the genetic code?","In codons: groups of 3 mRNA bases that each code for one amino acid","One base at a time: each single mRNA base codes for one amino acid","In pairs: every 2 DNA bases code for one complete, finished protein","By whole genes: each gene codes for just one amino acid in a chain"],
+[11,"11c","Which codon signals the ribosome to START translation?","AUG","UAA","UGA","GGC"],
+[11,"11d","What does tRNA do during translation?","Brings a specific amino acid and matches its anticodon to an mRNA codon","Carries the gene's message out of the nucleus and over to the waiting ribosome","Forms the main body of the ribosome together with ribosomal proteins","Unzips the DNA so that the mRNA can be copied from the gene inside"],
+[11,"11d","What is the ribosome's job during translation?","It reads mRNA codons and links amino acids into a polypeptide","It copies the DNA code into a single strand of messenger RNA","It carries amino acids from the cytoplasm into the nucleus","It breaks down proteins into amino acids to release energy"],
+[11,"11e","What does the central dogma of biology state?","DNA → RNA → protein","Protein → RNA → DNA","RNA → DNA → protein","DNA → protein → RNA"],
+[11,"11e","How does the central dogma explain the relationship between genes and proteins?","A gene's DNA is transcribed into mRNA, which is translated into a protein that makes a trait","A protein is transcribed into mRNA, which is then translated into a gene that makes the trait","A gene is turned directly into a protein, without any RNA ever being involved in it","Proteins carry genes into the nucleus, where they are copied into new DNA molecules"]
 ];
+
+const CREDITS=[{"k": "u1a", "art": "By LadyofHats (Mariana Ruiz)", "lic": "CC0", "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "src": "https://commons.wikimedia.org/wiki/File:Food_web_diagram.svg"}, {"k": "u1b", "art": "By Johann Dréo (Nojhan), Joanjoc, and Burkhard, based on an EPA diagram", "lic": "CC BY-SA 3.0", "licUrl": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:Nitrogen_Cycle.svg"}, {"k": "u1c", "art": "By Kevin Saff (original) and FischX (vector)", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram.svg"}, {"k": "u2a", "art": "By José Manuel Suárez", "lic": "CC BY 2.0", "licUrl": "https://creativecommons.org/licenses/by/2.0", "src": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg"}, {"k": "u2b", "art": "By Qwerter (Czech Wikipedia), translated by snek01, vectorized by Magasjukur2", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:3D_model_hydrogen_bonds_in_water.svg"}, {"k": "u3a", "art": "By LadyofHats (Mariana Ruiz)", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_en.svg"}, {"k": "u3b", "art": "By LadyofHats (Mariana Ruiz)", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Plant_cell_structure-en.svg"}, {"k": "u3c", "art": "By LadyofHats (Mariana Ruiz)", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_en.svg"}, {"k": "u4a", "art": "By Kristian Peters (Fabelfroh)", "lic": "CC BY-SA 3.0", "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "src": "https://commons.wikimedia.org/wiki/File:Plagiomnium_affine_laminazellen.jpeg"}, {"k": "u4b", "art": "By Kelvinsong", "lic": "CC BY 3.0", "licUrl": "https://creativecommons.org/licenses/by/3.0", "src": "https://commons.wikimedia.org/wiki/File:Chloroplast_II.svg"}, {"k": "u5", "art": "By LadyofHats (Mariana Ruiz)", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg"}, {"k": "u6", "art": "By Mariana Ruiz and Jmarchn", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg"}, {"k": "u7a", "art": "By Josef Reischig", "lic": "CC BY-SA 3.0", "licUrl": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg"}, {"k": "u7b", "art": "By Mysid", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Major_events_in_mitosis.svg"}, {"k": "u8", "art": "By Madprime", "lic": "CC BY-SA 3.0", "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "src": "https://commons.wikimedia.org/wiki/File:Punnett_square_mendel_flowers.svg"}, {"k": "u9", "art": "By Zephyris", "lic": "CC BY-SA 3.0", "licUrl": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:DNA_Structure%2BKey%2BLabelled.pn_NoBB.png"}, {"k": "u10", "art": "By LadyofHats (Mariana Ruiz)", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:DNA_replication_en.svg"}, {"k": "u11a", "art": "By LadyofHats (Mariana Ruiz)", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Ribosome_mRNA_translation_en.svg"}, {"k": "u11b", "art": "By Boumphreyfr", "lic": "CC BY-SA 3.0", "licUrl": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:Peptide_syn.png"}];
 const $=id=>document.getElementById(id);
-const pad=n=>String(n).padStart(2,"0");
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function sh(a){for(let x=a.length-1;x>0;x--){const y=Math.floor(Math.random()*(x+1));[a[x],a[y]]=[a[y],a[x]]}return a}
-const KEY="bio4-flashcards-known";
-let known;try{known=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").filter(k=>k>=0&&k<C.length))}catch(e){known=new Set()}
+const img=k=>"images/"+k+".jpg";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const byId={};C.forEach((c,k)=>byId[c[1]]=k);
+const label=c=>{const m=c[1].match(/^(\d+)([a-z])(?:-(\d))?$/);return m[1]+m[2]+(m[3]?"·"+m[3]:"")};
+const uLabel=n=>"Unit "+n;
+$("sUnits").textContent=U.length-1;$("sCards").textContent=C.length;$("sQs").textContent=Q.length;
+
+const KEY="bio-final-known";
+let known;try{known=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").filter(id=>id in byId))}catch(e){known=new Set()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}}
 
+/* ---------- Modes ---------- */
+let modeN=0;
+function mode(m){
+  modeN=m;$("study").hidden=m!==0;$("key").hidden=m!==1;$("test").hidden=m!==2;
+  [...$("modes").children].forEach((b,n)=>b.classList.toggle("on",n===m));
+  if(m===2)intro();else stopClock();
+}
+[...$("modes").children].forEach((b,n)=>b.onclick=()=>mode(n));
+
 /* ---------- Flashcards ---------- */
-let sec=0,deck=[],i=0,flip=false;
-function build(){deck=C.map((c,k)=>k).filter(k=>sec===0||C[k][0]===sec);i=0;flip=false;render(true)}
+let sec=0,deck=[],i=0,flip=false,onlyNew=false;
+function unitCards(n){return C.map((c,k)=>k).filter(k=>n===0||C[k][0]===n)}
+function build(keep){
+  deck=unitCards(sec).filter(k=>!onlyNew||!known.has(C[k][1]));
+  if(!deck.length)deck=unitCards(sec);
+  i=keep!=null&&deck.indexOf(keep)>-1?deck.indexOf(keep):0;flip=false;
+  const u=U[sec];$("uname").textContent=sec?uLabel(sec)+": "+u.name:"All units";$("uref").textContent=sec?u.ref:C.length+" questions from 11 units";
+  render(true);
+}
 function render(instant){
   const k=deck[i],c=C[k],card=$("card");
   if(instant){card.classList.add("instant");void card.offsetWidth}
   card.classList.toggle("flipped",flip);
   if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove("instant")));
-  const n=pad(k+1);$("num").textContent=n;$("num2").textContent=n;
-  $("sec").textContent=S[c[0]];
-  $("fmain").textContent=c[1];
-  $("bmain").innerHTML=c[2];
-  $("badge").innerHTML=known.has(k)?'<span class="known-badge">Known</span>':"";
-  $("pos").textContent="Card "+(i+1)+" of "+deck.length;
-  const kn=deck.filter(x=>known.has(x)).length;
-  $("known").textContent=kn+" / "+deck.length+" known";
-  $("kbar").style.width=(deck.length?kn/deck.length*100:0)+"%";
-  $("got").textContent=known.has(k)?"Known ✓":"Got it ✓";
+  $("num").textContent=label(c);$("num2").textContent=label(c);
+  $("fno").textContent=(i+1)+" / "+deck.length;
+  $("sec").textContent=uLabel(c[0])+" · "+U[c[0]].name;
+  const m=IMG[c[4]],fi=$("fimg");if(fi.getAttribute("src")!==img(c[4]))fi.src=img(c[4]);fi.alt=m.cap;
+  $("fphoto").classList.toggle("cover",m.fit==="cover");
+  $("fq").textContent=c[2];$("fq").classList.toggle("long",c[2].length>110);
+  $("bq").textContent=c[2];$("ba").innerHTML=c[3];
+  $("badge").innerHTML=known.has(c[1])?'<span class="known-badge">Known</span>':"";
+  $("pos").textContent="Card "+(i+1)+" of "+deck.length+(onlyNew?" (not yet known)":"");
+  const all=unitCards(sec),kn=all.filter(x=>known.has(C[x][1])).length;
+  $("known").textContent=kn+" / "+all.length+" known";
+  $("kbar").style.width=(all.length?kn/all.length*100:0)+"%";
+  $("got").textContent=known.has(c[1])?"Known ✓":"Got it ✓";
+  $("scene").classList.toggle("single",deck.length<2);
   card.setAttribute("aria-label",(flip?"Showing answer. ":"Showing question. ")+"Flip card");
+  const nx=deck[(i+1)%deck.length];if(nx!==undefined){const p=new Image();p.src=img(C[nx][4])}
+  unitProgress();
 }
-function go(d){i=(i+d+deck.length)%deck.length;flip=false;render(true)}
+function unitProgress(){[...$("units").children].forEach((b,n)=>{const a=unitCards(n),kn=a.filter(x=>known.has(C[x][1])).length;b.querySelector(".prog").style.width=(a.length?kn/a.length*100:0)+"%"})}
+function go(d,anim){i=(i+d+deck.length)%deck.length;flip=false;render(true);if(anim!==false)enter()}
+function enter(){const c=$("card");c.classList.remove("enter");void c.offsetWidth;c.classList.add("enter")}
 function toggle(){flip=!flip;render(false)}
-$("card").onclick=toggle;
-$("next").onclick=()=>go(1);
-$("prev").onclick=()=>go(-1);
-$("got").onclick=()=>{known.add(deck[i]);save();go(1)};
-$("again").onclick=()=>{known.delete(deck[i]);save();go(1)};
-$("shuf").onclick=()=>{sh(deck);i=0;flip=false;render(true)};
-$("reset").onclick=()=>{if(!known.size||confirm("Clear all cards you marked as known?")){known=new Set();save();build()}};
-S.forEach((name,n)=>{
-  const b=document.createElement("button");
-  const count=n===0?C.length:C.filter(c=>c[0]===n).length;
-  b.innerHTML=esc(name)+'<span class="ct">'+count+'</span>';
-  b.onclick=()=>{sec=n;[...$("chips").children].forEach((x,m)=>x.classList.toggle("on",m===n));build()};
-  if(n===0)b.className="on";
-  $("chips").appendChild(b);
-});
-
-/* ---------- Test mode ---------- */
-const T=$("test"),N=20;let tq=[],ti=0,ts=0,tw=[],answered=false,testOn=false;
-function mode(m){testOn=m;$("study").hidden=m;T.hidden=!m;[...$("modes").children].forEach((b,n)=>b.classList.toggle("on",n===(m?1:0)));if(m)intro()}
-function intro(){
-  T.innerHTML='<div class="panel"><h2>Practice test</h2><p>'+N+' multiple-choice questions drawn at random from the '+Q.length+' study-guide questions. Every question has one right answer, and the questions and choices are shuffled each time.</p><div class="facts"><span>'+N+' questions</span><span>4 choices each</span><span>Instant feedback</span></div><button class="btn primary" id="go">Start test →</button></div>';
-  $("go").onclick=start;$("go").focus();
+let busy=false;
+function fly(dir,after){
+  const c=$("card");if(busy)return;busy=true;
+  c.classList.add(dir>0?"fly-r":"fly-l");
+  setTimeout(()=>{c.classList.remove("fly-r","fly-l","drag");c.style.transform="";c.style.removeProperty("--swr");c.style.removeProperty("--swl");$("stamp").classList.remove("go");after();enter();busy=false},320);
 }
-function start(){tq=sh(Q.slice()).slice(0,N).map(r=>({q:r[0],a:r[1],o:sh(r.slice(1))}));ti=0;ts=0;tw=[];show()}
+function afterKnown(wasAll){
+  const all=unitCards(sec),done=!wasAll&&all.every(x=>known.has(C[x][1]));
+  if(onlyNew){const cur=deck[i];deck=deck.filter(k=>!known.has(C[k][1]));if(!deck.length){deck=unitCards(sec);onlyNew=false;$("unknownOnly").textContent="Only cards I don't know yet"}i=Math.max(0,Math.min(i,deck.length-1));if(deck[i]===cur)i=(i+1)%deck.length;flip=false;render(true)}
+  else go(1,false);
+  if(done){confetti();toast("🎉 You know every card in "+(sec?uLabel(sec):"the whole guide")+"!")}
+}
+function markKnown(fromDrag){
+  if(busy)return;const all=unitCards(sec),was=all.every(x=>known.has(C[x][1]));known.add(C[deck[i]][1]);save();
+  if(fromDrag===true){fly(1,()=>afterKnown(was));return}
+  $("stamp").classList.add("go");setTimeout(()=>fly(1,()=>afterKnown(was)),330);
+}
+function markAgain(){if(busy)return;known.delete(C[deck[i]][1]);save();fly(-1,()=>go(1,false))}
+function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2800)}
+function confetti(){
+  if(reduce)return;
+  const cv=document.createElement("canvas");cv.id="confetti";document.body.appendChild(cv);
+  const cx=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const cols=["#7cc7a0","#2f6f4e","#9df0c1","#fcd34d","#93c5fd","#f5fbf7"];
+  const ps=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*15-4,w:Math.random()*8+4,h:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function f(t){const e=t-t0;cx.clearRect(0,0,W,H);
+    ps.forEach(p=>{p.vy+=.45;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.globalAlpha=Math.max(0,1-e/2600);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+    e<2600?requestAnimationFrame(f):cv.remove()})(t0);
+}
+let dragged=false;
+$("card").onclick=()=>{if(dragged){dragged=false;return}if(!busy)toggle()};
+$("next").onclick=()=>go(1);$("prev").onclick=()=>go(-1);
+$("got").onclick=markKnown;$("again").onclick=markAgain;
+$("shuf").onclick=()=>{sh(deck);i=0;flip=false;render(true);enter()};
+$("unknownOnly").onclick=()=>{onlyNew=!onlyNew;$("unknownOnly").textContent=onlyNew?"Show all cards":"Only cards I don't know yet";const left=unitCards(sec).filter(k=>!known.has(C[k][1])).length;if(onlyNew&&!left){onlyNew=false;$("unknownOnly").textContent="Only cards I don't know yet";toast("You already know every card here!");return}build();enter()};
+$("reset").onclick=()=>{if(!known.size||confirm("Clear all cards you marked as known?")){known=new Set();save();onlyNew=false;$("unknownOnly").textContent="Only cards I don't know yet";build()}};
+$("inkey").onclick=()=>openKey(C[deck[i]][1]);
+U.forEach((u,n)=>{
+  const b=document.createElement("button");b.className="unit"+(n===0?" on":"");
+  const count=unitCards(n).length;
+  b.innerHTML='<img src="'+img(u.img)+'" alt="" loading="lazy"><span><small>'+(n?uLabel(n):"Everything")+'</small>'+esc(n?u.name:"All units")+'<i>'+count+' cards'+(n&&u.ref.split(",")[0].length<=16?" · "+esc(u.ref.split(",")[0]):"")+'</i></span><span class="prog"></span>';
+  b.title=n?uLabel(n)+": "+u.name+" ("+u.ref+")":"All units";
+  b.onclick=()=>pickUnit(n);
+  $("units").appendChild(b);
+});
+function pickUnit(n,keep){sec=n;[...$("units").children].forEach((x,m)=>x.classList.toggle("on",m===n));build(keep)}
+(function(){
+  const sc=$("scene"),c=$("card");
+  let sx=0,sy=0,dx=0,down=false,dragging=false,pid=null;
+  sc.addEventListener("pointermove",e=>{
+    if(down){
+      dx=e.clientX-sx;const dy=e.clientY-sy;
+      if(!dragging&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){dragging=true;c.classList.add("drag");try{c.setPointerCapture(pid)}catch(_){}}
+      if(dragging){c.style.transform="translateX("+dx+"px) rotate("+dx/22+"deg)";c.style.setProperty("--swr",Math.max(0,Math.min(1,dx/110)));c.style.setProperty("--swl",Math.max(0,Math.min(1,-dx/110)))}
+      return;
+    }
+    if(e.pointerType!=="mouse"||reduce||busy)return;
+    const b=sc.getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;
+    sc.classList.add("hov");
+    c.style.transform="rotateX("+((.5-py)*5).toFixed(2)+"deg) rotateY("+((px-.5)*7).toFixed(2)+"deg)";
+    c.style.setProperty("--gx",px*100+"%");c.style.setProperty("--gy",py*100+"%");
+  });
+  sc.addEventListener("pointerleave",()=>{if(down)return;sc.classList.remove("hov");if(!busy)c.style.transform=""});
+  c.addEventListener("pointerdown",e=>{if(busy||e.button>0)return;down=true;dragging=false;dx=0;sx=e.clientX;sy=e.clientY;pid=e.pointerId});
+  function up(){
+    if(!down)return;down=false;if(!dragging)return;
+    dragged=true;setTimeout(()=>dragged=false,50);
+    if(dx>110)markKnown(true);else if(dx<-110)markAgain();
+    else{c.classList.remove("drag");c.style.transform="";c.style.removeProperty("--swr");c.style.removeProperty("--swl")}
+    dragging=false;
+  }
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+})();
+
+/* ---------- Answer key ---------- */
+let allOpen=true;
+function buildKey(){
+  $("jumps").innerHTML=U.slice(1).map(u=>'<a href="#u'+u.n+'" data-n="'+u.n+'" title="'+esc(u.name)+'">'+u.n+'. '+esc(u.name.replace(/^The /,"").split(",")[0])+'</a>').join("");
+  $("keylist").innerHTML=U.slice(1).map(u=>'<section class="ksec" id="u'+u.n+'"><div class="ksec-h"><img src="'+img(u.img)+'" alt="" loading="lazy"><div><h3>'+uLabel(u.n)+': '+esc(u.name)+'</h3><p>'+esc(u.ref)+'</p></div></div>'+
+    C.filter(c=>c[0]===u.n).map(c=>'<details class="kitem" id="k-'+c[1]+'" open><summary><span class="kid">'+label(c)+'</span><span class="kq">'+esc(c[2])+'</span></summary><div class="kbody"><div class="ans">'+c[3]+'</div><button class="study" data-id="'+c[1]+'">Study this flashcard →</button></div></details>').join("")+'</section>').join("")+'<p class="empty" id="noresults" hidden>No questions match your search.</p>';
+  $("keylist").querySelectorAll(".study").forEach(b=>b.onclick=()=>studyCard(b.dataset.id));
+  $("jumps").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=$("u"+a.dataset.n);if(t&&!t.hidden)t.scrollIntoView({behavior:reduce?"auto":"smooth"})});
+}
+function highlight(el,term){
+  /* wrap matches in <mark> inside text nodes only */
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  const re=new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+  nodes.forEach(n=>{if(n.parentNode.closest&&n.parentNode.closest("button"))return;re.lastIndex=0;if(!re.test(n.nodeValue))return;re.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(n.nodeValue))){f.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));const mk=document.createElement("mark");mk.textContent=m[0];f.appendChild(mk);last=m.index+m[0].length}
+    f.appendChild(document.createTextNode(n.nodeValue.slice(last)));n.parentNode.replaceChild(f,n)});
+}
+function filterKey(){
+  const term=$("q").value.trim();
+  $("keylist").querySelectorAll("mark").forEach(m=>{const t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m)});
+  $("keylist").querySelectorAll(".kq,.ans").forEach(e=>e.normalize());
+  let shown=0;
+  U.slice(1).forEach(u=>{
+    let any=0;
+    C.filter(c=>c[0]===u.n).forEach(c=>{
+      const el=$("k-"+c[1]),hit=!term||(c[2]+" "+c[3].replace(/<[^>]+>/g," ")+" "+u.name).toLowerCase().includes(term.toLowerCase());
+      el.hidden=!hit;if(hit){any++;shown++;if(term){el.open=true;highlight(el,term)}}
+    });
+    $("u"+u.n).hidden=!any;$("jumps").querySelector('[data-n="'+u.n+'"]').hidden=!any;
+  });
+  $("noresults").hidden=shown>0;
+}
+$("q").addEventListener("input",filterKey);
+$("toggleAll").onclick=()=>{allOpen=!allOpen;$("keylist").querySelectorAll(".kitem").forEach(d=>d.open=allOpen);$("toggleAll").textContent=allOpen?"Collapse all":"Expand all"};
+function openKey(id){
+  mode(1);$("q").value="";filterKey();
+  const el=$("k-"+id);el.open=true;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+  setTimeout(()=>el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}),30);
+}
+function studyCard(id){
+  const k=byId[id];mode(0);onlyNew=false;$("unknownOnly").textContent="Only cards I don't know yet";
+  pickUnit(C[k][0],k);enter();$("scene").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+}
+/* highlight the jump pill for the unit in view */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!$("key").hidden){const n=e.target.id.slice(1),j=$("jumps");j.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.n===n));const a=j.querySelector('[data-n="'+n+'"]');if(a)j.scrollTo({left:a.offsetLeft-j.clientWidth/2+a.clientWidth/2,behavior:reduce?"auto":"smooth"})}}),{rootMargin:"-40% 0px -55% 0px"});
+
+/* ---------- Practice test ---------- */
+const T=$("test"),BEST="bio-final-best";
+let N=20,pickU=new Set(U.slice(1).map(u=>u.n)),tq=[],ti=0,ts=0,tw=[],res=[],answered=false,streak=0,topStreak=0,t0=0,clock=null;
+function best(){try{return JSON.parse(localStorage.getItem(BEST)||"null")}catch(e){return null}}
+function fmt(ms){const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function stopClock(){clearInterval(clock);clock=null}
+function poolSize(){return Q.filter(q=>pickU.has(q[0])).length}
+function intro(){
+  stopClock();const b=best();
+  T.innerHTML='<div class="panel media"><div class="intro-img"><img src="'+img("u7a")+'" alt="Onion root tip cells in mitosis"><div class="intro-badge">Practice test</div></div><div class="pin"><h2>Ready for the final?</h2>'+
+    '<p>Multiple-choice questions drawn at random from a pool of '+Q.length+', covering every item on the study guide. Each question has exactly one right answer, the choices are shuffled every time, and after each answer you see the study-guide answer it comes from.</p>'+
+    '<div class="qkicker">Number of questions</div><div class="lens" id="lens">'+[10,20,30,50].map(n=>'<button data-n="'+n+'" class="'+(n===N?"on":"")+'">'+n+'</button>').join("")+'</div>'+
+    '<div class="qkicker">Units to include <button class="link" id="allu" style="font-size:12px;margin-left:6px">all</button><button class="link" id="nou" style="font-size:12px">none</button></div><div class="lens units-pick" id="upick">'+U.slice(1).map(u=>'<button data-u="'+u.n+'" class="'+(pickU.has(u.n)?"on":"")+'" title="'+esc(u.name)+'">'+u.n+'. '+esc(u.name.replace(/^The /,"").split(",")[0])+'</button>').join("")+'</div>'+
+    (b?'<div class="bestline">🏆 Your best: <b>'+b.p+'%</b> ('+b.s+' / '+b.n+')'+(b.t?' in '+fmt(b.t):"")+'</div>':"")+
+    '<button class="btn primary big" id="go"></button></div></div>';
+  const upd=()=>{const ps=poolSize(),n=Math.min(N,ps);$("go").disabled=!ps;$("go").textContent=ps?"Start "+n+"-question test →":"Pick at least one unit"};
+  [...$("lens").children].forEach(x=>x.onclick=()=>{N=+x.dataset.n;[...$("lens").children].forEach(y=>y.classList.toggle("on",y===x));upd()});
+  [...$("upick").children].forEach(x=>x.onclick=()=>{const n=+x.dataset.u;pickU.has(n)?pickU.delete(n):pickU.add(n);x.classList.toggle("on",pickU.has(n));upd()});
+  $("allu").onclick=()=>{U.slice(1).forEach(u=>pickU.add(u.n));[...$("upick").children].forEach(x=>x.classList.add("on"));upd()};
+  $("nou").onclick=()=>{pickU.clear();[...$("upick").children].forEach(x=>x.classList.remove("on"));upd()};
+  upd();$("go").onclick=()=>start();
+}
+function make(qi){return{qi,opts:sh([0,1,2,3])}}
+function start(list){
+  /* spread questions across study-guide items: shuffle, then use one question per card before repeating a card */
+  let ids;
+  if(list)ids=sh(list.slice());
+  else{
+    /* one question from every chosen unit first, then fill up at random, preferring study-guide items not used yet */
+    const pool=sh(Q.map((_,j)=>j).filter(j=>pickU.has(Q[j][0]))),n=Math.min(N,pool.length),taken=new Set(),cards=new Set();
+    const take=j=>{taken.add(j);cards.add(Q[j][1])};
+    sh([...pickU]).forEach(u=>{if(taken.size<n){const j=pool.find(j=>Q[j][0]===u);if(j!==undefined)take(j)}});
+    pool.forEach(j=>{if(taken.size<n&&!taken.has(j)&&!cards.has(Q[j][1]))take(j)});
+    pool.forEach(j=>{if(taken.size<n&&!taken.has(j))take(j)});
+    ids=sh([...taken]);
+  }
+  tq=ids.map(make);ti=0;ts=0;tw=[];res=[];streak=0;topStreak=0;t0=Date.now();
+  stopClock();clock=setInterval(()=>{const e=$("tclock");if(e)e.textContent="⏱ "+fmt(Date.now()-t0)},1000);
+  show();
+}
 function show(){
-  answered=false;const r=tq[ti];
-  T.innerHTML='<div class="meta"><span>Question '+(ti+1)+' of '+tq.length+'</span><span>Score '+ts+'</span></div>'+
-    '<div class="bar"><span style="width:'+(ti/tq.length*100)+'%"></span></div>'+
-    '<div class="panel"><div class="qkicker">Choose the best answer</div><p class="qtext">'+esc(r.q)+'</p><div id="opts"></div><div id="fb"></div></div>';
-  r.o.forEach((o,n)=>{
-    const b=document.createElement("button");b.className="opt";
-    b.innerHTML='<span class="l">'+"ABCD"[n]+'</span><span>'+esc(o)+'</span>';
+  answered=false;const r=tq[ti],q=Q[r.qi],u=U[q[0]];
+  T.innerHTML='<div class="meta"><span>Question '+(ti+1)+' of '+tq.length+'</span><span class="tm"><span class="streak" id="streak">'+(streak>=2?"🔥 "+streak+" in a row":"")+'</span><span id="tclock">⏱ '+fmt(Date.now()-t0)+'</span><span id="tscore">Score '+ts+'</span></span></div>'+
+    '<div class="dots">'+tq.map((_,n)=>'<i class="'+(n<res.length?(res[n]?"ok":"bad"):n===ti?"cur":"")+'"></i>').join("")+'</div>'+
+    '<div class="panel media qpanel"><div class="qunit"><img src="'+img(u.img)+'" alt="">'+uLabel(u.n)+' · '+esc(u.name)+'</div><div class="pin"><p class="qtext">'+esc(q[2])+'</p><div id="opts"></div><div id="fb" aria-live="polite"></div></div></div>';
+  r.opts.forEach((o,n)=>{
+    const b=document.createElement("button");b.className="opt";b.dataset.o=o;
+    b.innerHTML='<span class="l">'+"ABCD"[n]+'</span><span>'+esc(q[3+o])+'</span>';
     b.onclick=()=>pick(b,o);$("opts").appendChild(b);
   });
+  T.scrollIntoView({block:"start"});
 }
 function pick(b,o){
   if(answered)return;answered=true;
-  const r=tq[ti],ok=o===r.a;
-  [...$("opts").children].forEach((x,n)=>{x.disabled=true;if(r.o[n]===r.a)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
-  if(ok)ts++;else{b.classList.add("bad");tw.push({q:r.q,y:o,a:r.a})}
-  $("fb").innerHTML='<div class="fb"><p class="msg '+(ok?"g":"r")+'">'+(ok?"Correct!":"Not quite. The right answer is marked in green.")+'</p><button class="btn primary" id="nx">'+(ti+1<tq.length?"Next question →":"See my score →")+'</button></div>';
-  $("nx").onclick=()=>{ti++;ti<tq.length?show():done()};$("nx").focus();
+  const r=tq[ti],q=Q[r.qi],ok=o===0;res.push(ok);
+  [...$("opts").children].forEach(x=>{x.disabled=true;const xo=+x.dataset.o;if(xo===0)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
+  if(ok){ts++;streak++;topStreak=Math.max(topStreak,streak)}else{b.classList.add("bad");tw.push({qi:r.qi,y:o});streak=0}
+  const d=T.querySelectorAll(".dots i")[ti];if(d)d.className=ok?"ok":"bad";
+  const st=$("streak");st.textContent=streak>=2?"🔥 "+streak+" in a row":"";if(streak>=2){st.classList.remove("pop");void st.offsetWidth;st.classList.add("pop")}
+  $("tscore").textContent="Score "+ts;
+  const c=C[byId[q[1]]],praise=["Correct!","Nice!","Exactly right.","You got it!"][Math.floor(Math.random()*4)];
+  $("fb").innerHTML='<div class="explain '+(ok?"g":"r")+'"><p class="msg '+(ok?"g":"r")+'">'+(ok?praise:"Not quite. The answer is: "+esc(q[3]))+'</p><div class="from">From the study guide · '+label(c)+'</div><p class="sgq">'+esc(c[2])+'</p><div class="ans">'+c[3]+'</div></div>'+
+    '<div class="fb"><span class="hint">Press <kbd>Enter</kbd> to continue</span><button class="btn primary" id="nx">'+(ti+1<tq.length?"Next question →":"See my results →")+'</button></div>';
+  $("nx").onclick=next;$("nx").focus({preventScroll:true});
+  $("fb").scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
 }
+function next(){ti++;ti<tq.length?show():done()}
 function done(){
-  const p=Math.round(ts/tq.length*100);
-  const verdict=p===100?"Perfect score!":p>=90?"Excellent work.":p>=75?"Solid — review the ones you missed.":p>=60?"Getting there. Go over the misses below.":"Keep studying — the flashcards will help.";
-  T.innerHTML='<div class="panel"><div class="score-ring"><div class="ring" style="--p:'+p+'"><b>'+p+'%</b></div><div><h2>'+ts+' / '+tq.length+' correct</h2><p style="margin:0">'+verdict+'</p></div></div>'+
-    (tw.length?'<div class="qkicker">Questions you missed</div>'+tw.map(w=>'<div class="miss"><div class="t">'+esc(w.q)+'</div><div class="y">You picked: '+esc(w.y)+'</div><div class="r">Right answer: <span class="rt">'+esc(w.a)+'</span></div></div>').join(""):"")+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" id="retry">Take a new test</button><button class="btn" id="tocards">Back to flashcards</button></div></div>';
-  $("retry").onclick=start;$("tocards").onclick=()=>mode(false);
+  stopClock();const time=Date.now()-t0,n=tq.length,p=Math.round(ts/n*100);
+  const grade=p>=90?"A":p>=80?"B":p>=70?"C":p>=60?"D":"F";
+  const verdict=p===100?"Perfect score! You're ready for the final.":p>=90?"Excellent work. You really know this.":p>=75?"Solid. Review the few you missed below.":p>=60?"Getting there. Go over the misses below.":"Keep studying. The flashcards and answer key will help.";
+  const old=best(),isBest=n>=10&&(!old||p>old.p||(p===old.p&&time<(old.t||1e12)));
+  if(isBest)try{localStorage.setItem(BEST,JSON.stringify({p,s:ts,n,t:time}))}catch(e){}
+  const units=U.slice(1).map(u=>{let a=0,t=0;tq.forEach((r,x)=>{if(Q[r.qi][0]===u.n){t++;if(res[x])a++}});return{u,a,t}}).filter(x=>x.t);
+  T.innerHTML='<div class="panel results"><div class="score-ring"><div class="ring" id="ring" style="--p:0"><b id="ringn">0%</b></div><div><div class="grade">'+grade+(isBest?'<span class="newbest">New best!</span>':"")+'</div><h2>'+ts+' / '+n+' correct</h2><p style="margin:0">'+verdict+'</p></div></div>'+
+    '<div class="stats"><div><b>'+fmt(time)+'</b><span>time</span></div><div><b>'+topStreak+'</b><span>best streak</span></div><div><b>'+fmt(time/n)+'</b><span>per question</span></div></div>'+
+    '<div class="qkicker">By unit</div><div class="brk">'+units.map(x=>'<div class="r"><span>'+x.u.n+'. '+esc(x.u.name)+'</span><div class="t"><span data-w="'+(x.a/x.t*100)+'"></span></div><b>'+x.a+'/'+x.t+'</b></div>').join("")+'</div>'+
+    (tw.length?'<div class="qkicker">Questions you missed</div>'+tw.map(w=>{const q=Q[w.qi];return '<div class="miss"><div class="t">'+esc(q[2])+'</div><div class="c">✓ '+esc(q[3])+'</div><div class="y">✗ You picked: '+esc(q[3+w.y])+'</div><button class="study" data-id="'+q[1]+'">Review '+label(C[byId[q[1]]])+' in the answer key →</button></div>'}).join(""):"")+
+    '<div class="actions">'+(tw.length?'<button class="btn primary" id="redo">Retry the '+tw.length+' I missed</button>':"")+'<button class="btn'+(tw.length?"":" primary")+'" id="retry">Take a new test</button><button class="btn" id="tocards">Back to flashcards</button></div></div>';
+  T.querySelectorAll(".study").forEach(b=>b.onclick=()=>openKey(b.dataset.id));
+  if(tw.length)$("redo").onclick=()=>start(tw.map(w=>w.qi));
+  $("retry").onclick=()=>start();$("tocards").onclick=()=>mode(0);
+  T.scrollIntoView({block:"start"});
+  const ring=$("ring"),rn=$("ringn"),st=performance.now();
+  (function f(t){const e=reduce?1:Math.min(1,(t-st)/1100),v=Math.round(p*(1-Math.pow(1-e,3)));ring.style.setProperty("--p",v);rn.textContent=v+"%";if(e<1)requestAnimationFrame(f)})(st);
+  setTimeout(()=>T.querySelectorAll(".brk .t span").forEach(x=>x.style.width=x.dataset.w+"%"),80);
+  if(p>=90)setTimeout(confetti,500);
 }
-$("modes").children[0].onclick=()=>mode(false);$("modes").children[1].onclick=()=>mode(true);
 
 /* ---------- Keyboard ---------- */
 document.addEventListener("keydown",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  if(testOn){
+  if(e.target.tagName==="INPUT")return;
+  if(modeN===2){
     const n="1234".indexOf(e.key)>-1?"1234".indexOf(e.key):"abcd".indexOf(e.key.toLowerCase());
     if(n>-1&&!answered&&$("opts")){const b=$("opts").children[n];if(b)b.click()}
+    else if(answered&&$("nx")&&(e.key==="ArrowRight"||(e.key==="Enter"&&e.target.tagName!=="BUTTON"))){e.preventDefault();$("nx").click()}
     return;
   }
+  if(modeN!==0)return;
   if(e.key==="ArrowRight")go(1);
   else if(e.key==="ArrowLeft")go(-1);
   else if(e.key.toLowerCase()==="k")$("got").click();
+  else if(e.key.toLowerCase()==="r")$("again").click();
   else if((e.key===" "||e.key==="Enter")&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
 });
+
+/* ---------- Hero: animated DNA helix ---------- */
+(function helix(){
+  const cv=$("helix");if(!cv.getContext)return;
+  const cx=cv.getContext("2d");let W,H,dpr,on=true,t=0,cells=[];
+  const BASE=[["#6ee7b7","#fcd34d"],["#fcd34d","#6ee7b7"],["#93c5fd","#f9a8d4"],["#f9a8d4","#93c5fd"]];
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    cells=Array.from({length:Math.round(Math.min(26,W/45))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*16+6,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.2,a:Math.random()*.12+.05}))}
+  size();addEventListener("resize",()=>{size();draw()});
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    cells.forEach(c=>{if(!reduce){c.x+=c.vx;c.y+=c.vy;if(c.x<-30)c.x=W+30;if(c.x>W+30)c.x=-30;if(c.y<-30)c.y=H+30;if(c.y>H+30)c.y=-30}
+      cx.beginPath();cx.arc(c.x,c.y,c.r,0,6.283);cx.strokeStyle="rgba(142,230,180,"+c.a+")";cx.lineWidth=1.5;cx.stroke();
+      cx.beginPath();cx.arc(c.x+c.r*.2,c.y-c.r*.15,c.r*.32,0,6.283);cx.fillStyle="rgba(142,230,180,"+c.a*.9+")";cx.fill()});
+    const wide=W>760,X=wide?W*.76:W*.5,amp=wide?Math.min(110,W*.09):W*.32,step=wide?26:22,n=Math.ceil((H+80)/step);
+    const pts=[];
+    for(let k=0;k<n;k++){const y=-40+k*step,ph=k*.42+t;pts.push({y,a:Math.sin(ph),z:Math.cos(ph),k})}
+    const fade=wide?1:.45;
+    pts.forEach(p=>{const x1=X+amp*p.a,x2=X-amp*p.a,col=BASE[p.k%4],al=(.35+.3*Math.abs(p.z))*fade;
+      const g=cx.createLinearGradient(x1,p.y,x2+.01,p.y);g.addColorStop(0,col[0]);g.addColorStop(.48,col[0]);g.addColorStop(.52,col[1]);g.addColorStop(1,col[1]);
+      cx.globalAlpha=al;cx.strokeStyle=g;cx.lineWidth=3;cx.beginPath();cx.moveTo(x1,p.y);cx.lineTo(x2,p.y);cx.stroke()});
+    cx.globalAlpha=1;
+    [1,-1].forEach(s=>{
+      cx.beginPath();pts.forEach((p,j)=>{const x=X+s*amp*p.a;j?cx.lineTo(x,p.y):cx.moveTo(x,p.y)});
+      cx.strokeStyle="rgba(157,240,193,"+.55*fade+")";cx.lineWidth=2.5;cx.shadowColor="rgba(110,231,168,.8)";cx.shadowBlur=14;cx.stroke();cx.shadowBlur=0;
+      pts.forEach(p=>{const x=X+s*amp*p.a,front=s*p.z>0,r=front?6:4;cx.beginPath();cx.arc(x,p.y,r,0,6.283);
+        cx.fillStyle=front?"rgba(220,255,235,"+.95*fade+")":"rgba(120,200,160,"+.45*fade+")";cx.fill()});
+    });
+  }
+  function tick(){if(!on)return;t+=.012;draw();requestAnimationFrame(tick)}
+  draw();
+  if(!reduce)new IntersectionObserver(es=>{const was=on;on=es[0].isIntersecting;if(on&&!was)requestAnimationFrame(tick)}).observe(cv);
+  if(!reduce)requestAnimationFrame(tick);
+})();
+
+/* ---------- Unit slide strip ---------- */
+(function(){
+  const tr=$("track"),html=U.slice(1).map(u=>'<button class="slide" data-n="'+u.n+'" title="Study '+esc(u.name)+'"><img loading="lazy" src="'+img(u.img)+'" alt=""><span><small>'+uLabel(u.n)+'</small>'+esc(u.name)+'</span></button>').join("");
+  tr.innerHTML=html+html.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
+  tr.addEventListener("click",e=>{const s=e.target.closest(".slide");if(!s)return;mode(0);pickUnit(+s.dataset.n);enter();$("main").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+})();
+document.querySelectorAll(".cta,.scroll-cue").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(a.dataset.mode)mode(+a.dataset.mode);$("main").scrollIntoView({behavior:reduce?"auto":"smooth"})}));
+new IntersectionObserver(es=>$("toolbar").classList.toggle("stuck",!es[0].isIntersecting),{threshold:0}).observe($("slides"));
+
+/* ---------- Credits ---------- */
+$("credits").innerHTML=CREDITS.map(m=>'<li><b>'+esc(IMG[m.k].cap)+'</b> '+esc(m.art)+'. '+(m.licUrl?'<a href="'+esc(m.licUrl)+'" target="_blank" rel="noopener">'+esc(m.lic)+'</a>':esc(m.lic))+'. <a href="'+esc(m.src)+'" target="_blank" rel="noopener">Source</a></li>').join("");
+
+buildKey();U.slice(1).forEach(u=>spy.observe($("u"+u.n)));
 build();
 </script>
 </body>
