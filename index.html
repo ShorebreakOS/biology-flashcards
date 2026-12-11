@@ -261,6 +261,47 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .miss .study{margin-top:6px;border:0;background:none;padding:0;font:500 12.5px var(--mono);color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
+/* Ask Gemini */
+.gfab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0));z-index:50;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;font:600 15px var(--serif);color:#fff;background:linear-gradient(135deg,#4285f4,#9b72cb 55%,#d96570);box-shadow:0 10px 30px -8px rgba(80,60,180,.6);transition:transform .15s,opacity .2s}
+.gfab:hover{transform:translateY(-2px) scale(1.03)}
+.gfab.hide{opacity:0;pointer-events:none}
+.gstar{display:inline-block;width:18px;height:18px;flex:none;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.gpanel{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0));z-index:55;width:min(420px,calc(100vw - 40px));height:min(620px,calc(100svh - 40px));display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -16px rgba(0,0,0,.45);overflow:hidden;transform-origin:100% 100%;animation:gin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes gin{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.ghead{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#4285f4,#9b72cb 55%,#d96570)}
+.ghead b{font:700 18px var(--display);flex:1}
+.ghead small{display:block;font:500 11px var(--mono);opacity:.85;letter-spacing:.04em}
+.ghead button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:5px 9px;font:500 12px var(--mono)}
+.ghead button:hover{background:rgba(255,255,255,.3)}
+.gmsgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15.5px;line-height:1.5}
+.gm{max-width:88%;padding:10px 14px;border-radius:16px;word-wrap:break-word}
+.gm.u{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-bottom-right-radius:5px;white-space:pre-wrap}
+.gm.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:5px}
+.gm.a p{margin:0 0 8px}.gm.a p:last-child{margin:0}
+.gm.a ul,.gm.a ol{margin:4px 0 8px;padding-left:20px}.gm.a li{margin:2px 0}
+.gm.a code{font:13.5px var(--mono);background:var(--line);padding:1px 4px;border-radius:4px}
+.gm.err{align-self:stretch;max-width:none;background:var(--badbg);color:var(--bad);border:1px solid var(--bad);font-size:14.5px}
+.gdots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--mute);animation:gd 1s infinite}
+.gdots span:nth-child(2){animation-delay:.15s}.gdots span:nth-child(3){animation-delay:.3s}
+@keyframes gd{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.ghello{color:var(--mute);font-size:15px}
+.ghello b{color:var(--ink)}
+.gsugs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.gsugs button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;font:15px var(--serif);color:var(--ink)}
+.gsugs button:hover{border-color:#9b72cb}
+.gform{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line);background:var(--paper)}
+.gform textarea{flex:1;resize:none;max-height:140px;min-height:44px;font:16px/1.4 var(--serif);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.gform button{flex:none;width:44px;height:44px;border:0;border-radius:12px;color:#fff;font-size:18px;background:linear-gradient(135deg,#4285f4,#9b72cb)}
+.gform button:disabled{opacity:.45}
+.gkey{padding:18px;overflow:auto;flex:1;font-size:15px}
+.gkey h3{font:700 20px var(--display);margin:0 0 8px}
+.gkey p,.gkey li{color:var(--mute)}.gkey ol{padding-left:20px}.gkey a{color:#7c5fc4;font-weight:600}
+.gkey input{width:100%;font:15px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:6px 0 10px}
+.gkey .note{font-size:13px}
+.gnote{font:11.5px var(--mono);color:var(--mute);text-align:center;padding:0 12px 8px;background:var(--paper)}
+.link.gem{color:#8a6fd1;text-decoration-color:#c9b8ef}
+@media (max-width:640px){.gpanel{right:0;bottom:0;width:100vw;height:100svh;border-radius:0;border:0}.gfab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0));padding:11px 15px}}
+
 /* Credits */
 .credits{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--mute)}
 .credits summary{cursor:pointer;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -355,6 +396,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
     <button class="link" id="shuf">Shuffle</button>
     <button class="link" id="unknownOnly">Only cards I don't know yet</button>
     <button class="link" id="inkey">See this in the answer key</button>
+    <button class="link gem" id="askcard">✦ Ask Gemini about this card</button>
     <button class="link" id="reset">Reset progress</button>
   </div>
   <p class="keys"><kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>K</kbd> got it · <kbd>R</kbd> review again · or drag the card</p>
@@ -372,6 +414,22 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 
 <details class="credits"><summary>Image credits</summary><ol id="credits"></ol></details>
 </main>
+<button class="gfab" id="gfab" aria-label="Ask Gemini a question"><span class="gstar"></span>Ask Gemini</button>
+<div class="gpanel" id="gpanel" role="dialog" aria-label="Ask Gemini" hidden>
+  <div class="ghead"><span class="gstar"></span><b>Ask Gemini<small>Biology tutor · knows your study guide</small></b><button id="gclear" title="Start a new chat">New</button><button id="gkeybtn" title="Change or remove your API key">Key</button><button id="gclose" aria-label="Close">✕</button></div>
+  <div class="gkey" id="gkey" hidden>
+    <h3>Connect Gemini</h3>
+    <p>Gemini needs a free Google AI Studio API key. You only do this once on each device.</p>
+    <ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li><li>Click <b>Create API key</b> and copy it.</li><li>Paste it below.</li></ol>
+    <input id="gkeyin" type="password" placeholder="Paste your API key (starts with AIza…)" autocomplete="off" spellcheck="false">
+    <button class="btn primary" id="gkeysave">Save and start</button> <button class="link" id="gkeydel" hidden>Remove saved key</button>
+    <p class="note" id="gkeymsg">Your key is saved only in this browser. It is never put on the website or sent anywhere except Google.</p>
+  </div>
+  <div class="gmsgs" id="gmsgs" aria-live="polite"></div>
+  <form class="gform" id="gform"><textarea id="gin" rows="1" placeholder="Ask anything about biology…"></textarea><button id="gsend" aria-label="Send">➤</button></form>
+  <div class="gnote">Gemini can make mistakes. Check answers against your notes.</div>
+</div>
+
 
 <script>
 const U=[
@@ -907,8 +965,8 @@ function pick(b,o){
   $("tscore").textContent="Score "+ts;
   const c=C[byId[q[1]]],praise=["Correct!","Nice!","Exactly right.","You got it!"][Math.floor(Math.random()*4)];
   $("fb").innerHTML='<div class="explain '+(ok?"g":"r")+'"><p class="msg '+(ok?"g":"r")+'">'+(ok?praise:"Not quite. The answer is: "+esc(q[3]))+'</p><div class="from">From the study guide · '+label(c)+'</div><p class="sgq">'+esc(c[2])+'</p><div class="ans">'+c[3]+'</div></div>'+
-    '<div class="fb"><span class="hint">Press <kbd>Enter</kbd> to continue</span><button class="btn primary" id="nx">'+(ti+1<tq.length?"Next question →":"See my results →")+'</button></div>';
-  $("nx").onclick=next;$("nx").focus({preventScroll:true});
+    '<div class="fb"><span class="hint">Press <kbd>Enter</kbd> to continue</span><button class="link gem" id="askq">✦ Ask Gemini to explain</button><button class="btn primary" id="nx">'+(ti+1<tq.length?"Next question →":"See my results →")+'</button></div>';
+  $("nx").onclick=next;$("askq").onclick=()=>askGemini("I just answered this practice test question"+(ok?" correctly":" wrong (I picked: \""+q[3+o]+"\")")+".\nQuestion: "+q[2]+"\nCorrect answer: "+q[3]+"\nExplain why that is the answer and why the other choices are wrong, simply.");$("nx").focus({preventScroll:true});
   $("fb").scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
 }
 function next(){ti++;ti<tq.length?show():done()}
@@ -937,7 +995,7 @@ function done(){
 /* ---------- Keyboard ---------- */
 document.addEventListener("keydown",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  if(e.target.tagName==="INPUT")return;
+  if(/INPUT|TEXTAREA/.test(e.target.tagName)||!$("gpanel").hidden)return;
   if(modeN===2){
     const n="1234".indexOf(e.key)>-1?"1234".indexOf(e.key):"abcd".indexOf(e.key.toLowerCase());
     if(n>-1&&!answered&&$("opts")){const b=$("opts").children[n];if(b)b.click()}
@@ -997,6 +1055,114 @@ new IntersectionObserver(es=>$("toolbar").classList.toggle("stuck",!es[0].isInte
 
 /* ---------- Credits ---------- */
 $("credits").innerHTML=CREDITS.map(m=>'<li><b>'+esc(IMG[m.k].cap)+'</b> '+esc(m.art)+'. '+(m.licUrl?'<a href="'+esc(m.licUrl)+'" target="_blank" rel="noopener">'+esc(m.lic)+'</a>':esc(m.lic))+'. <a href="'+esc(m.src)+'" target="_blank" rel="noopener">Source</a></li>').join("");
+
+/* ---------- Ask Gemini ---------- */
+const GK="bio-gemini-key",GM="bio-gemini-model",API="https://generativelanguage.googleapis.com/v1beta/";
+let gHist=[],gBusy=false;
+const gKey=()=>{try{return localStorage.getItem(GK)||""}catch(e){return ""}};
+const plain=h=>{const t=document.createElement("div");t.innerHTML=h.replace(/<li>/g,"\n- ").replace(/<\/p>/g,"\n");return t.textContent.replace(/\n{3,}/g,"\n\n").trim()};
+const GUIDE=U.slice(1).map(u=>"## Unit "+u.n+": "+u.name+" ("+u.ref+")\n"+C.filter(c=>c[0]===u.n).map(c=>"["+label(c)+"] "+c[2]+"\nAnswer: "+plain(c[3])).join("\n\n")).join("\n\n");
+const SYS="You are a friendly, encouraging biology tutor helping a high school student study for their Biology Fall 2026 final exam. Below is their teacher's study guide with the answers they are studying. Treat it as the main reference and stay consistent with it. If a question goes beyond it, still answer accurately at a high school level. Keep answers short and clear (a few sentences or a short bulleted list) unless the student asks for more detail. Use simple examples and analogies. If they ask you to quiz them, ask one question at a time and wait for their answer. Use simple Markdown (bold, bullet lists) only.\n\n# STUDY GUIDE\n\n"+GUIDE;
+function md(t){
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  let out="",list=null;
+  const close=()=>{if(list){out+="</"+list+">";list=null}};
+  t.split("\n").forEach(l=>{
+    let m;
+    if((m=l.match(/^\s*[-*•]\s+(.*)/))){if(list!=="ul"){close();out+="<ul>";list="ul"}out+="<li>"+inl(m[1])+"</li>"}
+    else if((m=l.match(/^\s*\d+[.)]\s+(.*)/))){if(list!=="ol"){close();out+="<ol>";list="ol"}out+="<li>"+inl(m[1])+"</li>"}
+    else if(!l.trim())close();
+    else{close();out+="<p>"+inl(l.replace(/^#+\s*/,""))+"</p>"}
+  });
+  close();return out;
+}
+function gAdd(cls,html){const d=document.createElement("div");d.className="gm "+cls;d.innerHTML=html;$("gmsgs").appendChild(d);$("gmsgs").scrollTop=1e9;return d}
+function gHello(){
+  $("gmsgs").innerHTML='<div class="ghello"><b>Hi! Ask me anything about the final.</b> I\'ve read your whole study guide, so I can explain answers, give examples, or quiz you.<div class="gsugs">'+
+    ["What's the difference between photosynthesis and cellular respiration?","Explain DNA replication step by step","Quiz me on the parts of the cell","How do insulin and glucagon control blood sugar?"].map(x=>'<button type="button">'+esc(x)+'</button>').join("")+'</div></div>';
+  $("gmsgs").querySelectorAll(".gsugs button").forEach(b=>b.onclick=()=>gSend(b.textContent));
+}
+function gShowKey(msg){$("gkey").hidden=false;$("gmsgs").hidden=true;$("gform").hidden=true;$("gkeydel").hidden=!gKey();$("gkeyin").value="";if(msg){$("gkeymsg").textContent=msg;$("gkeymsg").style.color="var(--bad)"}setTimeout(()=>$("gkeyin").focus(),50)}
+function gShowChat(){$("gkey").hidden=true;$("gmsgs").hidden=false;$("gform").hidden=false;if(!$("gmsgs").children.length)gHello()}
+function gOpen(prefill){
+  $("gpanel").hidden=false;$("gfab").classList.add("hide");
+  if(!gKey()){gShowKey();if(prefill)gPending=prefill;return}
+  gShowChat();
+  if(prefill){$("gin").value=prefill;gGrow()}
+  setTimeout(()=>{$("gin").focus();$("gin").setSelectionRange($("gin").value.length,$("gin").value.length)},60);
+}
+let gPending="";
+function askGemini(text){gOpen(text)}
+function gClose(){$("gpanel").hidden=true;$("gfab").classList.remove("hide")}
+function gGrow(){const t=$("gin");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px"}
+async function gModel(key){
+  let m;try{m=localStorage.getItem(GM)}catch(e){}
+  if(m)return m;
+  const r=await fetch(API+"models?pageSize=200",{headers:{"x-goog-api-key":key}});
+  if(r.status===400||r.status===401||r.status===403)throw new Error("KEY");
+  const v=n=>parseFloat((n.match(/gemini-([\d.]+)/)||[0,0])[1]);
+  if(r.ok){const j=await r.json();const c=(j.models||[]).map(x=>x.name.replace(/^models\//,"")).filter(n=>/^gemini-[\d.]+-flash$/.test(n)&&(j.models.find(x=>x.name==="models/"+n).supportedGenerationMethods||[]).includes("generateContent")).sort((a,b)=>v(b)-v(a));m=c[0]}
+  m=m||"gemini-2.5-flash";try{localStorage.setItem(GM,m)}catch(e){}
+  return m;
+}
+async function gSend(text){
+  text=(text||"").trim();if(!text||gBusy)return;
+  const key=gKey();if(!key){gShowKey();gPending=text;return}
+  const hi=$("gmsgs").querySelector(".ghello");if(hi)hi.remove();
+  gAdd("u",esc(text));gHist.push({role:"user",parts:[{text}]});
+  $("gin").value="";gGrow();gBusy=true;$("gsend").disabled=true;
+  const out=gAdd("a",'<span class="gdots"><span></span><span></span><span></span></span>');
+  let acc="";
+  try{
+    let model=await gModel(key),r;
+    const body=JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:gHist.slice(-16),generationConfig:{temperature:.6,maxOutputTokens:2048}});
+    for(let tries=0;tries<2;tries++){
+      r=await fetch(API+"models/"+model+":streamGenerateContent?alt=sse",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body});
+      if(r.status===404&&tries===0){try{localStorage.removeItem(GM)}catch(e){}model="gemini-2.5-flash";continue}
+      break;
+    }
+    if(!r.ok){
+      let msg="";try{msg=(await r.json()).error.message}catch(e){}
+      if(r.status===400&&/key/i.test(msg)||r.status===401||r.status===403)throw new Error("KEY");
+      if(r.status===429)throw new Error("Gemini is getting too many requests right now (the free tier has a per-minute limit). Wait a minute and try again.");
+      throw new Error("Gemini returned an error ("+r.status+")"+(msg?": "+msg:"."));
+    }
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf="";
+    for(;;){
+      const {done,value}=await rd.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});
+      let n;while((n=buf.indexOf("\n"))>-1){const line=buf.slice(0,n).trim();buf=buf.slice(n+1);
+        if(!line.startsWith("data:"))continue;
+        try{const j=JSON.parse(line.slice(5));const ps=(((j.candidates||[])[0]||{}).content||{}).parts||[];acc+=ps.filter(p=>!p.thought).map(p=>p.text||"").join("")}catch(e){}
+        if(acc){out.innerHTML=md(acc);$("gmsgs").scrollTop=1e9}
+      }
+    }
+    if(!acc)throw new Error("Gemini didn't send an answer. Try asking again or rewording the question.");
+    gHist.push({role:"model",parts:[{text:acc}]});
+  }catch(e){
+    out.remove();gHist.pop();
+    if(e.message==="KEY"){try{localStorage.removeItem(GK);localStorage.removeItem(GM)}catch(_){}gPending=text;gShowKey("That API key didn't work. Check that you copied the whole key and try again.")}
+    else gAdd("err",esc(e.message==="Failed to fetch"?"Couldn't reach Gemini. Check your internet connection and try again.":e.message));
+  }
+  gBusy=false;$("gsend").disabled=false;
+}
+$("gfab").onclick=()=>gOpen();$("gclose").onclick=gClose;
+$("gclear").onclick=()=>{gHist=[];$("gmsgs").innerHTML="";gShowChat()};
+$("gkeybtn").onclick=()=>{$("gkeymsg").textContent="Your key is saved only in this browser. It is never put on the website or sent anywhere except Google.";$("gkeymsg").style.color="";$("gkey").hidden?gShowKey():gShowChat()};
+$("gkeysave").onclick=async()=>{
+  const k=$("gkeyin").value.trim();if(!k)return;
+  $("gkeysave").disabled=true;$("gkeymsg").style.color="";$("gkeymsg").textContent="Checking your key…";
+  try{try{localStorage.removeItem(GM)}catch(e){}await gModel(k);localStorage.setItem(GK,k);gShowChat();const p=gPending;gPending="";if(p){$("gin").value=p;gGrow()}$("gin").focus()}
+  catch(e){$("gkeymsg").style.color="var(--bad)";$("gkeymsg").textContent=e.message==="KEY"?"That key didn't work. Check that you copied the whole key.":"Couldn't reach Google. Check your connection and try again."}
+  $("gkeysave").disabled=false;
+};
+$("gkeyin").addEventListener("keydown",e=>{if(e.key==="Enter")$("gkeysave").click()});
+$("gkeydel").onclick=()=>{try{localStorage.removeItem(GK);localStorage.removeItem(GM)}catch(e){}$("gkeydel").hidden=true;$("gkeymsg").style.color="";$("gkeymsg").textContent="Key removed from this browser."};
+$("gform").onsubmit=e=>{e.preventDefault();gSend($("gin").value)};
+$("gin").addEventListener("input",gGrow);
+$("gin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();gSend($("gin").value)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gpanel").hidden)gClose()});
+$("askcard").onclick=()=>{const c=C[deck[i]];askGemini("Help me understand this study guide question ("+label(c)+"): \""+c[2]+"\". Explain the answer simply, with an example.")};
 
 buildKey();U.slice(1).forEach(u=>spy.observe($("u"+u.n)));
 build();

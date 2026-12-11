@@ -19,3 +19,9 @@ A study site for the Biology Fall 2026 final exam. It replaced the old 41-questi
 - Everything is in one `index.html`, with no build step. The hero is a canvas DNA helix.
 - Check for syntax errors with `osascript -l JavaScript` (Node isn't installed).
 - **Live:** https://shorebreakos.github.io/biology-flashcards/ (GitHub Pages from `main`). To update: edit, commit, `git push`.
+
+## Ask Gemini (added 2026-12-10)
+- There's a floating "Ask Gemini" button and a chat panel, plus "Ask Gemini about this card" in the flashcard tools and "Ask Gemini to explain" after each test answer.
+- It calls the Google Gemini API directly from the browser, streaming the reply (`streamGenerateContent?alt=sse`).
+- **No API key is in the repo.** Each visitor pastes their own free key from aistudio.google.com/apikey, which is stored in localStorage under `bio-gemini-key`. The model is picked automatically from ListModels (the newest `gemini-X-flash`, falling back to `gemini-2.5-flash`) and cached under `bio-gemini-model`.
+- The system prompt includes the whole study guide (`GUIDE`, built from `C`), so answers stay consistent with it. Chat history is kept for the session only, using the last 16 turns.
