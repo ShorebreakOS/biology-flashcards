@@ -4,7 +4,7 @@ A study site for the Biology Fall 2026 final exam. It replaced the old 41-questi
 
 - **11 topics**, held in `U` as `{n,name,ch,sh,ref,img}`. The page shows **no "Unit N" labels**: each topic is shown by its bold chapter title (`ch`, e.g. "Chapter 8", or `sh` "Ch. 8" in pills) plus its bold name (user request, 2026-12-10), where `U[0]` is "All units". The units are: Science of Biology, Biomolecules, Cell, Photosynthesis, Respiration, Digestion and Blood Sugar, Cell Cycle, Inheritance, DNA Structure, DNA Replication, and RNA and Protein Synthesis.
 - **54 study-guide cards** in `C` as `[unit, id, exact question, answerHTML, imgKey]`. The ids follow the guide's numbering (1a, 3c-4, and so on).
-- **118 multiple-choice questions** in `Q` as `[unit, cardId, question, correct, d1, d2, d3]`. The correct answer is always index 3, and the choices are shuffled when shown. Decoy lengths are balanced, so the correct answer is the strictly longest choice only about 15% of the time.
+- **126 multiple-choice questions** in `Q` as `[unit, cardId, question, correct, d1, d2, d3]`. The correct answer is always index 3, and the choices are shuffled when shown. Decoy lengths are balanced, so the correct answer is the strictly longest choice only about 15% of the time.
 
 ## Sections
 - **Flashcards:** unit tiles with images and progress bars. Cards have a 3D flip, tilt and glare, swipe (right = known, left = review), a KNOWN stamp, and confetti. Known cards are saved in localStorage under `bio-final-known`.
@@ -22,3 +22,4 @@ A study site for the Biology Fall 2026 final exam. It replaced the old 41-questi
 
 ## Removed
 - An "Ask Gemini" chat was added and then removed on 2026-12-10 at the user's request. Don't re-add it.
+- Each of the 8 Chapter 8 organelles (3c-1 to 3c-8) has two questions: "Which part does X?" and "What is the role/function of the ___?" (matching the study guide's wording). The second kind was added 2026-12-14 at the user's request.
